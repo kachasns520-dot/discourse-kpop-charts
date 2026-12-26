@@ -1,0 +1,16 @@
+zh_CN:
+  js:
+    kpop_charts:
+      composer:
+        insert: "插入成绩块"
+      footer:
+        title: "K-pop 榜单"
+        album_charts: "专辑销量"
+        track_charts: "收录曲源"
+        artist_other: "艺人其他在榜"
+        empty_album: "本专辑暂未进榜"
+        empty_artist: "该艺人暂无在榜曲目"
+        updated: "更新于"
+        peak: "峰值"
+        total: "共 %{count} 首"
+        no_data: "暂无榜单数据"

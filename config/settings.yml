@@ -1,0 +1,60 @@
+plugins:
+  kpop_charts_enabled:
+    default: false
+    client: true
+  kpop_charts_topic_footer_enabled:
+    default: true
+    client: true
+  kpop_charts_inline_enabled:
+    default: true
+    client: true
+  kpop_charts_inline_default_style:
+    default: "list"
+    type: enum
+    choices:
+      - "table"
+      - "list"
+      - "timeline"
+    client: true
+  kpop_charts_max_rows:
+    default: 5
+    min: 3
+    max: 10
+    client: true
+  kpop_charts_auto_sync_enabled:
+    default: true
+  kpop_charts_realtime_sync_minutes:
+    default: 30
+    min: 5
+    max: 1440
+  kpop_charts_daily_sync_hours:
+    default: 24
+    min: 6
+    max: 168
+  kpop_charts_weekly_sync_hours:
+    default: 168
+    min: 24
+    max: 720
+  kpop_charts_monthly_sync_hours:
+    default: 720
+    min: 168
+    max: 2160
+  kpop_charts_circle_sync_hours:
+    default: 168
+    min: 24
+    max: 720
+  kpop_charts_match_category_id:
+    default: 15
+    min: 1
+  kpop_charts_match_batch_size:
+    default: 10
+    min: 1
+    max: 50
+  kpop_charts_match_confidence:
+    default: 0.8
+    min: 0.0
+    max: 1.0
+  kpop_charts_retention_days:
+    default: 180
+    min: 30
+    max: 730

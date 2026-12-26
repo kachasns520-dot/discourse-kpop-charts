@@ -1,0 +1,10 @@
+en:
+  site_settings:
+    kpop_charts_retention_days: "Days to keep non-latest chart snapshots"
+  system_messages:
+    kpop_charts_sync_failed:
+      subject_template: "iChart sync failed"
+      text_body_template: |
+        The iChart data sync failed and the chart block may be out of date.
+
+        Error: %{error}

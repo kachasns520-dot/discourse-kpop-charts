@@ -1,0 +1,13 @@
+zh_CN:
+  site_settings:
+    kpop_charts_enabled: "启用 K-pop 榜单"
+    kpop_charts_topic_footer_enabled: "在话题底部显示 K-pop 榜单"
+    kpop_charts_max_rows: "每个榜单区块最多显示几行"
+    kpop_charts_retention_days: "榜单快照保留天数，超过后会清理非最新记录"
+  system_messages:
+    kpop_charts_sync_failed:
+      subject_template: "iChart 数据同步失败"
+      text_body_template: |
+        iChart 数据同步失败，成绩块可能已经停止更新。
+
+        错误信息：%{error}

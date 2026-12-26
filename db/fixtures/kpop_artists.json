@@ -1,0 +1,1172 @@
+[
+  {
+    "key": "ive",
+    "display_name": "IVE",
+    "tag_name": "ive",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "아이브"
+      ],
+      "aliases": []
+    }
+  },
+  {
+    "key": "aespa",
+    "display_name": "aespa",
+    "tag_name": "aespa",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "에스파",
+        "에스파"
+      ],
+      "aliases": [
+        "æspa"
+      ]
+    }
+  },
+  {
+    "key": "newjeans",
+    "display_name": "NewJeans",
+    "tag_name": "newjeans",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "뉴진스"
+      ],
+      "aliases": [
+        "njz"
+      ]
+    }
+  },
+  {
+    "key": "nmixx",
+    "display_name": "NMIXX",
+    "tag_name": "nmixx",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "엔믹스"
+      ],
+      "aliases": [
+        "Enmixx"
+      ]
+    }
+  },
+  {
+    "key": "lesserafim",
+    "display_name": "LE SSERAFIM",
+    "tag_name": "lesserafim",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "르세라핌"
+      ],
+      "aliases": [
+        "lesserafim"
+      ]
+    }
+  },
+  {
+    "key": "zerobaseone",
+    "display_name": "ZEROBASEONE",
+    "tag_name": "zerobaseone",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "제로베이스원"
+      ],
+      "aliases": [
+        "zb1"
+      ]
+    }
+  },
+  {
+    "key": "idle",
+    "display_name": "i-dle",
+    "tag_name": "idle",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "아이들",
+        "여자아이들"
+      ],
+      "aliases": [
+        "(G)I-DLE",
+        "gidle",
+        "IDLE"
+      ]
+    }
+  },
+  {
+    "key": "illit",
+    "display_name": "ILLIT",
+    "tag_name": "illit",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "아일릿"
+      ],
+      "aliases": []
+    }
+  },
+  {
+    "key": "soran",
+    "display_name": "SORAN",
+    "tag_name": "soran",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "소란"
+      ],
+      "aliases": []
+    }
+  },
+  {
+    "key": "ateez",
+    "display_name": "ATEEZ",
+    "tag_name": "ateez",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "에이티즈"
+      ],
+      "aliases": [
+        "埃蒂兹"
+      ]
+    }
+  },
+  {
+    "key": "riize",
+    "display_name": "RIIZE",
+    "tag_name": "riize",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "라이즈"
+      ],
+      "aliases": [
+        "赖兹"
+      ]
+    }
+  },
+  {
+    "key": "cortis",
+    "display_name": "CORTIS",
+    "tag_name": "cortis",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "코르티스"
+      ],
+      "aliases": [
+        "科尔蒂斯"
+      ]
+    }
+  },
+  {
+    "key": "treasure",
+    "display_name": "TREASURE",
+    "tag_name": "treasure",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "트레저"
+      ],
+      "aliases": [
+        "宝石盒"
+      ]
+    }
+  },
+  {
+    "key": "kiiikiii",
+    "display_name": "KiiiKiii",
+    "tag_name": "kiiikiii",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "키키"
+      ],
+      "aliases": []
+    }
+  },
+  {
+    "key": "rescene",
+    "display_name": "RESCENE",
+    "tag_name": "rescene",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "리센느"
+      ],
+      "aliases": []
+    }
+  },
+  {
+    "key": "allday-project",
+    "display_name": "ALLDAY PROJECT",
+    "tag_name": "allday-project",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "올데이 프로젝트"
+      ],
+      "aliases": [
+        "alldayproject"
+      ]
+    }
+  },
+  {
+    "key": "alpha-drive-one",
+    "display_name": "ALPHA DRIVE ONE",
+    "tag_name": "alpha-drive-one",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "알파드라이브원"
+      ],
+      "aliases": [
+        "alphadriveone"
+      ]
+    }
+  },
+  {
+    "key": "triples",
+    "display_name": "tripleS",
+    "tag_name": "triples",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "트리플에스"
+      ],
+      "aliases": [
+        "三社"
+      ]
+    }
+  },
+  {
+    "key": "close-your-eyes",
+    "display_name": "CLOSE YOUR EYES",
+    "tag_name": "close-your-eyes",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "클로즈 유어 아이즈"
+      ],
+      "aliases": [
+        "cloyo"
+      ]
+    }
+  },
+  {
+    "key": "xikers",
+    "display_name": "xikers",
+    "tag_name": "xikers",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "싸이커스"
+      ],
+      "aliases": []
+    }
+  },
+  {
+    "key": "idid",
+    "display_name": "IDID",
+    "tag_name": "idid",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "아이딧"
+      ],
+      "aliases": []
+    }
+  },
+  {
+    "key": "plave",
+    "display_name": "PLAVE",
+    "tag_name": "plave",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "플레이브"
+      ],
+      "aliases": []
+    }
+  },
+  {
+    "key": "bts",
+    "display_name": "BTS",
+    "tag_name": "bts",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "방탄소년단"
+      ],
+      "aliases": [
+        "防弹少年团"
+      ]
+    }
+  },
+  {
+    "key": "babymonster",
+    "display_name": "BABYMONSTER",
+    "tag_name": "babymonster",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "베이비몬스터"
+      ],
+      "aliases": [
+        "宝怪"
+      ]
+    }
+  },
+  {
+    "key": "hearts2hearts",
+    "display_name": "Hearts2Hearts",
+    "tag_name": "hearts2hearts",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "하츠투하츠",
+        "하투하"
+      ],
+      "aliases": []
+    }
+  },
+  {
+    "key": "nct-wish",
+    "display_name": "NCT WISH",
+    "tag_name": "nct-wish",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "엔시티 위시",
+        "NCT위시"
+      ],
+      "aliases": []
+    }
+  },
+  {
+    "key": "lngshot",
+    "display_name": "LNGSHOT",
+    "tag_name": "lngshot",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "롱샷"
+      ],
+      "aliases": []
+    }
+  },
+  {
+    "key": "tuide",
+    "display_name": "TUIDE",
+    "tag_name": "tuide",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "튜이드"
+      ],
+      "aliases": []
+    }
+  },
+  {
+    "key": "tws",
+    "display_name": "TWS",
+    "tag_name": "tws",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "투어스"
+      ],
+      "aliases": [
+        "To Us",
+        "TWS:"
+      ]
+    }
+  },
+  {
+    "key": "wayv",
+    "display_name": "WayV",
+    "tag_name": "wayv",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "웨이션브이"
+      ],
+      "aliases": [
+        "威神V"
+      ]
+    }
+  },
+  {
+    "key": "aen",
+    "display_name": "AEN",
+    "tag_name": "aen",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "에이엔"
+      ],
+      "aliases": []
+    }
+  },
+  {
+    "key": "madein",
+    "display_name": "MADEIN",
+    "tag_name": "madein",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "메이딘"
+      ],
+      "aliases": []
+    }
+  },
+  {
+    "key": "blackpink",
+    "display_name": "BLACKPINK",
+    "tag_name": "blackpink",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "블랙핑크"
+      ],
+      "aliases": []
+    }
+  },
+  {
+    "key": "tiot",
+    "display_name": "TIOT",
+    "tag_name": "tiot",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "티아이오티"
+      ],
+      "aliases": [
+        "Time Is Our Turn"
+      ]
+    }
+  },
+  {
+    "key": "a2o-lite",
+    "display_name": "A2O LITE",
+    "tag_name": "a2o-lite",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "A2O라이트",
+        "에이투오 라이트"
+      ],
+      "aliases": [
+        "A20 LITE",
+        "Etura"
+      ]
+    }
+  },
+  {
+    "key": "a2o-soul",
+    "display_name": "A2O SOUL",
+    "tag_name": "a2o-soul",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "A2O소울",
+        "에이투오 소울"
+      ],
+      "aliases": [
+        "A20 SOUL",
+        "Etuso"
+      ]
+    }
+  },
+  {
+    "key": "a2o-may",
+    "display_name": "A2O MAY",
+    "tag_name": "a2o-may",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "A2O메이",
+        "에이투오 메이"
+      ],
+      "aliases": []
+    }
+  },
+  {
+    "key": "kissoflife",
+    "display_name": "KISS OF LIFE",
+    "tag_name": "kissoflife",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "키스 오브 라이프",
+        "키오프"
+      ],
+      "aliases": [
+        "KIOF",
+        "KISS OF LIFE (KIOF)"
+      ]
+    }
+  },
+  {
+    "key": "itzy",
+    "display_name": "ITZY",
+    "tag_name": "itzy",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "있지"
+      ],
+      "aliases": []
+    }
+  },
+  {
+    "key": "meovv",
+    "display_name": "MEOVV",
+    "tag_name": "meovv",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "미야오"
+      ],
+      "aliases": []
+    }
+  },
+  {
+    "key": "lucy",
+    "display_name": "LUCY",
+    "tag_name": "lucy",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "루시"
+      ],
+      "aliases": []
+    }
+  },
+  {
+    "key": "billlie",
+    "display_name": "Billlie",
+    "tag_name": "billlie",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "빌리"
+      ],
+      "aliases": [
+        "BILLLIE"
+      ]
+    }
+  },
+  {
+    "key": "touched",
+    "display_name": "TOUCHED",
+    "tag_name": "touched",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "터치드"
+      ],
+      "aliases": []
+    }
+  },
+  {
+    "key": "nexz",
+    "display_name": "NEXZ",
+    "tag_name": "nexz",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "넥스지"
+      ],
+      "aliases": []
+    }
+  },
+  {
+    "key": "monsta-x",
+    "display_name": "MONSTA X",
+    "tag_name": "monsta-x",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "몬스타엑스",
+        "몬엑"
+      ],
+      "aliases": []
+    }
+  },
+  {
+    "key": "shinee",
+    "display_name": "SHINee",
+    "tag_name": "shinee",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "샤이니"
+      ],
+      "aliases": []
+    }
+  },
+  {
+    "key": "day6",
+    "display_name": "DAY6",
+    "tag_name": "day6",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "데이식스"
+      ],
+      "aliases": []
+    }
+  },
+  {
+    "key": "p1harmony",
+    "display_name": "P1Harmony",
+    "tag_name": "p1harmony",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "피원하모니"
+      ],
+      "aliases": []
+    }
+  },
+  {
+    "key": "stray-kids",
+    "display_name": "Stray Kids",
+    "tag_name": "stray-kids",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "스트레이 키즈",
+        "스키즈"
+      ],
+      "aliases": [
+        "straykids",
+        "SKZ"
+      ]
+    }
+  },
+  {
+    "key": "and2ble",
+    "display_name": "AND2BLE",
+    "tag_name": "and2ble",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "앤더블"
+      ],
+      "aliases": []
+    }
+  },
+  {
+    "key": "flare-u",
+    "display_name": "FLARE U",
+    "tag_name": "flare-u",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "플레어 유"
+      ],
+      "aliases": []
+    }
+  },
+  {
+    "key": "nouera",
+    "display_name": "NouerA",
+    "tag_name": "nouera",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "누에라"
+      ],
+      "aliases": []
+    }
+  },
+  {
+    "key": "novelbright",
+    "display_name": "Novelbright",
+    "tag_name": "novelbright",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "노벨브라이트"
+      ],
+      "aliases": []
+    }
+  },
+  {
+    "key": "wjsn",
+    "display_name": "WJSN",
+    "tag_name": "wjsn",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "우주소녀",
+        "우주소녀 다영"
+      ],
+      "aliases": [
+        "宇宙少女"
+      ]
+    }
+  },
+  {
+    "key": "xdinary-heroes",
+    "display_name": "Xdinary Heroes",
+    "tag_name": "xdinary-heroes",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "엑스디너리 히어로즈"
+      ],
+      "aliases": []
+    }
+  },
+  {
+    "key": "enhypen",
+    "display_name": "ENHYPEN",
+    "tag_name": "enhypen",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "엔하이픈"
+      ],
+      "aliases": []
+    }
+  },
+  {
+    "key": "txt",
+    "display_name": "TXT",
+    "tag_name": "txt",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "투모로우바이투게더"
+      ],
+      "aliases": []
+    }
+  },
+  {
+    "key": "girls-generation",
+    "display_name": "Girls' Generation",
+    "tag_name": "girls-generation",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "소녀시대"
+      ],
+      "aliases": []
+    }
+  },
+  {
+    "key": "deux",
+    "display_name": "DEUX",
+    "tag_name": "deux",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "듀스"
+      ],
+      "aliases": []
+    }
+  },
+  {
+    "key": "saja-boys",
+    "display_name": "SAjA Boys",
+    "tag_name": "saja-boys",
+    "kind": "group",
+    "names": {
+      "ko": [],
+      "aliases": []
+    }
+  },
+  {
+    "key": "the-boyz",
+    "display_name": "THE BOYZ",
+    "tag_name": "the-boyz",
+    "kind": "group",
+    "names": {
+      "ko": [],
+      "aliases": []
+    }
+  },
+  {
+    "key": "qwer",
+    "display_name": "QWER",
+    "tag_name": "qwer",
+    "kind": "group",
+    "names": {
+      "ko": [],
+      "aliases": []
+    }
+  },
+  {
+    "key": "izna",
+    "display_name": "izna",
+    "tag_name": "izna",
+    "kind": "group",
+    "names": {
+      "ko": [],
+      "aliases": []
+    }
+  },
+  {
+    "key": "boynextdoor",
+    "display_name": "BOYNEXTDOOR",
+    "tag_name": "boynextdoor",
+    "kind": "group",
+    "names": {
+      "ko": [],
+      "aliases": []
+    }
+  },
+  {
+    "key": "xlov",
+    "display_name": "XLOV",
+    "tag_name": "xlov",
+    "kind": "group",
+    "names": {
+      "ko": [],
+      "aliases": []
+    }
+  },
+  {
+    "key": "kickflip",
+    "display_name": "KickFlip",
+    "tag_name": "kickflip",
+    "kind": "group",
+    "names": {
+      "ko": [],
+      "aliases": []
+    }
+  },
+  {
+    "key": "82major",
+    "display_name": "82MAJOR",
+    "tag_name": "82major",
+    "kind": "group",
+    "names": {
+      "ko": [],
+      "aliases": []
+    }
+  },
+  {
+    "key": "ahof",
+    "display_name": "AHOF",
+    "tag_name": "ahof",
+    "kind": "group",
+    "names": {
+      "ko": [],
+      "aliases": []
+    }
+  },
+  {
+    "key": "young-posse",
+    "display_name": "YOUNG POSSE",
+    "tag_name": "young-posse",
+    "kind": "group",
+    "names": {
+      "ko": [],
+      "aliases": []
+    }
+  },
+  {
+    "key": "lightsum",
+    "display_name": "LIGHTSUM",
+    "tag_name": "lightsum",
+    "kind": "group",
+    "names": {
+      "ko": [],
+      "aliases": []
+    }
+  },
+  {
+    "key": "stayc",
+    "display_name": "STAYC",
+    "tag_name": "stayc",
+    "kind": "group",
+    "names": {
+      "ko": [],
+      "aliases": []
+    }
+  },
+  {
+    "key": "badvillain",
+    "display_name": "BADVILLAIN",
+    "tag_name": "badvillain",
+    "kind": "group",
+    "names": {
+      "ko": [],
+      "aliases": []
+    }
+  },
+  {
+    "key": "kep1er",
+    "display_name": "Kep1er",
+    "tag_name": "kep1er",
+    "kind": "group",
+    "names": {
+      "ko": [],
+      "aliases": []
+    }
+  },
+  {
+    "key": "xodiac",
+    "display_name": "XODIAC",
+    "tag_name": "xodiac",
+    "kind": "group",
+    "names": {
+      "ko": [],
+      "aliases": []
+    }
+  },
+  {
+    "key": "say-my-neam",
+    "display_name": "SAY MY NEAM",
+    "tag_name": "say-my-neam",
+    "kind": "group",
+    "names": {
+      "ko": [],
+      "aliases": []
+    }
+  },
+  {
+    "key": "boy-story",
+    "display_name": "BOY STORY",
+    "tag_name": "boy-story",
+    "kind": "group",
+    "names": {
+      "ko": [],
+      "aliases": []
+    }
+  },
+  {
+    "key": "huntr-x",
+    "display_name": "HUNTR/X",
+    "tag_name": "huntr-x",
+    "kind": "group",
+    "names": {
+      "ko": [],
+      "aliases": []
+    }
+  },
+  {
+    "key": "ifeye",
+    "display_name": "ifeye",
+    "tag_name": "ifeye",
+    "kind": "group",
+    "names": {
+      "ko": [],
+      "aliases": []
+    }
+  },
+  {
+    "key": "fifty-fifty",
+    "display_name": "FIFTY FIFTY",
+    "tag_name": "fifty-fifty",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "피프티피프티"
+      ],
+      "aliases": []
+    }
+  },
+  {
+    "key": "purple-kiss",
+    "display_name": "PURPLE KISS",
+    "tag_name": "purple-kiss",
+    "kind": "group",
+    "names": {
+      "ko": [],
+      "aliases": []
+    }
+  },
+  {
+    "key": "unis",
+    "display_name": "UNIS",
+    "tag_name": "unis",
+    "kind": "group",
+    "names": {
+      "ko": [],
+      "aliases": []
+    }
+  },
+  {
+    "key": "polarix",
+    "display_name": "POLARIX",
+    "tag_name": "polarix",
+    "kind": "group",
+    "names": {
+      "ko": [],
+      "aliases": []
+    }
+  },
+  {
+    "key": "pow",
+    "display_name": "POW",
+    "tag_name": "pow",
+    "kind": "group",
+    "names": {
+      "ko": [],
+      "aliases": []
+    }
+  },
+  {
+    "key": "dreamcatcher",
+    "display_name": "Dreamcatcher",
+    "tag_name": "dreamcatcher",
+    "kind": "group",
+    "names": {
+      "ko": [],
+      "aliases": []
+    }
+  },
+  {
+    "key": "h-pe-princess",
+    "display_name": "H//PE Princess",
+    "tag_name": "h-pe-princess",
+    "kind": "group",
+    "names": {
+      "ko": [],
+      "aliases": []
+    }
+  },
+  {
+    "key": "yg-next-monster",
+    "display_name": "YG NEXT MONSTER",
+    "tag_name": "yg-next-monster",
+    "kind": "group",
+    "names": {
+      "ko": [],
+      "aliases": []
+    }
+  },
+  {
+    "key": "baby-dont-cry",
+    "display_name": "Baby DONT Cry",
+    "tag_name": "baby-dont-cry",
+    "kind": "group",
+    "names": {
+      "ko": [],
+      "aliases": []
+    }
+  },
+  {
+    "key": "epex",
+    "display_name": "EPEX",
+    "tag_name": "epex",
+    "kind": "group",
+    "names": {
+      "ko": [],
+      "aliases": []
+    }
+  },
+  {
+    "key": "newbeat",
+    "display_name": "NEWBEAT",
+    "tag_name": "newbeat",
+    "kind": "group",
+    "names": {
+      "ko": [],
+      "aliases": []
+    }
+  },
+  {
+    "key": "odd-youth",
+    "display_name": "ODD YOUTH",
+    "tag_name": "odd-youth",
+    "kind": "group",
+    "names": {
+      "ko": [],
+      "aliases": []
+    }
+  },
+  {
+    "key": "candy-shop",
+    "display_name": "Candy Shop",
+    "tag_name": "candy-shop",
+    "kind": "group",
+    "names": {
+      "ko": [],
+      "aliases": []
+    }
+  },
+  {
+    "key": "ampersandone",
+    "display_name": "AMPERSANDONE",
+    "tag_name": "ampersandone",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "앰퍼샌드원"
+      ],
+      "aliases": []
+    }
+  },
+  {
+    "key": "xluv",
+    "display_name": "XLUV",
+    "tag_name": "xluv",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "엑스러브"
+      ],
+      "aliases": []
+    }
+  },
+  {
+    "key": "oftheblue",
+    "display_name": "OFTHEBLUE",
+    "tag_name": "oftheblue",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "오브더블루"
+      ],
+      "aliases": []
+    }
+  },
+  {
+    "key": "exo",
+    "display_name": "EXO",
+    "tag_name": "exo",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "엑소"
+      ],
+      "aliases": []
+    }
+  },
+  {
+    "key": "exo-kase",
+    "display_name": "EXO-KASE",
+    "tag_name": "exo-kase",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "카이세훈"
+      ],
+      "aliases": []
+    }
+  },
+  {
+    "key": "twice",
+    "display_name": "TWICE",
+    "tag_name": "twice",
+    "kind": "group",
+    "names": {
+      "ko": [
+        "트와이스"
+      ],
+      "aliases": []
+    }
+  }
+]

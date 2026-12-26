@@ -1,0 +1,16 @@
+en:
+  js:
+    kpop_charts:
+      composer:
+        insert: "Insert chart block"
+      footer:
+        title: "K-pop charts"
+        album_charts: "Album sales"
+        track_charts: "Track charts"
+        artist_other: "Other charting songs"
+        empty_album: "This album has not charted yet"
+        empty_artist: "No charting songs for this artist"
+        updated: "Updated"
+        peak: "Peak"
+        total: "%{count} songs"
+        no_data: "No chart data"

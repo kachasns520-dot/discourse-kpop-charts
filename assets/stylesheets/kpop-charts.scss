@@ -1,0 +1,218 @@
+.kpop-chart-footer {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 1.5rem 0 1rem;
+  padding: 1rem 1.1rem 1.1rem;
+  border: 1px solid var(--primary-low);
+  border-radius: var(--d-border-radius, 8px);
+  background: var(--primary-very-low);
+  color: var(--primary);
+
+  &__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.85rem;
+  }
+
+  &__heading {
+    min-width: 0;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: var(--font-up-1);
+    line-height: 1.25;
+    font-weight: 600;
+  }
+
+  &__album {
+    margin: 0.2rem 0 0;
+    color: var(--primary-medium);
+    font-size: var(--font-down-1);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__updated {
+    flex: 0 0 auto;
+    color: var(--primary-medium);
+    font-size: var(--font-down-2);
+    white-space: nowrap;
+  }
+
+  &__tabs {
+    display: flex;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--primary-low);
+  }
+
+  &__tab {
+    appearance: none;
+    border: 0;
+    border-radius: 999px;
+    padding: 0.35rem 0.7rem;
+    background: transparent;
+    color: var(--primary-medium);
+    font-size: var(--font-down-1);
+    cursor: pointer;
+
+    &:hover {
+      background: var(--primary-low);
+      color: var(--primary);
+    }
+
+    &.is-active {
+      background: var(--tertiary-low, var(--primary-low));
+      color: var(--tertiary, var(--primary));
+      font-weight: 600;
+    }
+  }
+
+  &__panels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    padding-top: 0.75rem;
+  }
+
+  &__group {
+    min-width: 0;
+  }
+
+  &__group-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+  }
+
+  &__source {
+    font-size: var(--font-down-1);
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  &__cadence {
+    font-size: var(--font-down-2);
+    color: var(--primary-medium);
+    white-space: nowrap;
+  }
+
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.42rem 0;
+    border-top: 1px solid var(--primary-low);
+  }
+
+  &__rank {
+    color: var(--tertiary, var(--primary));
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  &__main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+
+  &__song {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--font-down-1);
+  }
+
+  &__artist {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--primary-medium);
+    font-size: var(--font-down-2);
+  }
+
+  &__change {
+    font-size: var(--font-down-2);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+
+    &.is-up {
+      color: var(--success);
+    }
+
+    &.is-down {
+      color: var(--danger);
+    }
+
+    &.is-flat {
+      color: var(--primary-medium);
+    }
+  }
+
+  &__peak {
+    color: var(--primary-medium);
+    font-size: var(--font-down-2);
+    white-space: nowrap;
+  }
+
+  &__more {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    padding: 0.45rem 0 0;
+    color: var(--tertiary, var(--primary));
+    font-size: var(--font-down-2);
+    cursor: pointer;
+  }
+
+  &__empty {
+    margin: 0.75rem 0 0;
+    color: var(--primary-medium);
+    font-size: var(--font-down-1);
+  }
+}
+
+@media screen and (width <= 900px) {
+  .kpop-chart-footer {
+    &__panels {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+@media screen and (width <= 600px) {
+  .kpop-chart-footer {
+    margin: 1rem 0 0.75rem;
+    padding: 0.8rem;
+
+    &__head {
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    &__row {
+      grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+    }
+
+    &__peak {
+      display: none;
+    }
+  }
+}

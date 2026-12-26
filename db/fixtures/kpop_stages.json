@@ -1,0 +1,26 @@
+[
+  {
+    "artist_key": "illit",
+    "album_key": "illit--break-even--2026",
+    "show_name": "M Countdown",
+    "performed_on": "2026-11-05",
+    "result": "win",
+    "note": "1位"
+  },
+  {
+    "artist_key": "illit",
+    "album_key": "illit--break-even--2026",
+    "show_name": "Music Bank",
+    "performed_on": "2026-11-06",
+    "result": "candidate",
+    "note": "1位候补"
+  },
+  {
+    "artist_key": "illit",
+    "album_key": "illit--break-even--2026",
+    "show_name": "Inkigayo",
+    "performed_on": "2026-11-08",
+    "result": "appearance",
+    "note": "打歌舞台"
+  }
+]
