@@ -60,6 +60,7 @@ zh_CN:
         loading: "正在读取榜单…"
         tbd: "待补"
         summary_fallback: "成绩速览"
+        album_title: "《%{title}》"
         table:
           dimension: "维度"
           result: "成绩"
@@ -70,10 +71,10 @@ zh_CN:
         toggle:
           expand_detail: "详细排行"
           collapse_detail: "收起详细"
-          expand_sales: "展开全部销量口径"
-          collapse_sales: "收起全部销量口径"
-          expand_ichart: "展开 iChart 平台明细"
-          collapse_ichart: "收起 iChart 平台明细"
+          expand_sales: "展开销量口径"
+          collapse_sales: "收起销量口径"
+          expand_ichart: "展开 iChart 明细"
+          collapse_ichart: "收起 iChart 明细"
         ichart:
           meta: "在榜 %{days} 天，峰值 #%{peak}"
           drawer_title: "iChart 平台明细"

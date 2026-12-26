@@ -215,14 +215,21 @@ export default class KpopChartInline extends Component {
     return row ? this.salesScopeKey(row) : "weekly";
   }
 
-  get primarySalesRank() {
-    const row = this.primarySalesRow;
-    return row && Number(row.rank) > 0 ? `#${row.rank}` : "";
-  }
-
   get primarySalesValue() {
     const row = this.primarySalesRow;
-    return row ? this.salesVolumeLabel(row) : i18n("kpop_charts.inline.tbd");
+    if (!row) {
+      return i18n("kpop_charts.inline.tbd");
+    }
+    const rank = Number(row.rank);
+    return rank > 0 ? `#${rank}` : this.salesVolumeLabel(row);
+  }
+
+  get primarySalesNote() {
+    const row = this.primarySalesRow;
+    if (!row || Number(row.rank) <= 0) {
+      return "";
+    }
+    return Number(row.sales_volume) > 0 ? this.salesVolumeLabel(row) : "";
   }
 
   get primarySalesRow() {
@@ -255,7 +262,7 @@ export default class KpopChartInline extends Component {
   get summaryTitle() {
     const title = this.payload?.album?.title;
     if (title) {
-      return `《${title}》`;
+      return i18n("kpop_charts.inline.album_title", { title });
     }
     return (
       this.payload?.artist_names?.[0] || i18n("kpop_charts.inline.summary_fallback")
@@ -312,14 +319,18 @@ export default class KpopChartInline extends Component {
     });
   }
 
-  get stageShows() {
+  get stageShowItems() {
     return [
       ...new Set(
         (this.stage?.shows || [])
           .map((show) => show.show)
           .filter(Boolean)
       ),
-    ].join(" · ");
+    ];
+  }
+
+  get stageShows() {
+    return this.stageShowItems.join(" · ");
   }
 
   get stageVideoUrl() {
@@ -679,7 +690,6 @@ export default class KpopChartInline extends Component {
               <div class="kpop-chart-inline__summary-identity">
                 {{#if this.summaryArtist}}
                   <span class="kpop-chart-inline__summary-artist">{{this.summaryArtist}}</span>
-                  <span class="kpop-chart-inline__summary-separator">/</span>
                 {{/if}}
                 <strong class="kpop-chart-inline__summary-title">{{this.summaryTitle}}</strong>
               </div>
@@ -696,41 +706,54 @@ export default class KpopChartInline extends Component {
               {{#if this.showSales}}
                 <div class="kpop-chart-inline__summary-metric">
                   <span class="kpop-chart-inline__metric-label">{{this.primarySalesScope.label}}</span>
-                  <strong class="kpop-chart-inline__metric-value">{{this.primarySalesRank}}</strong>
-                  <span class="kpop-chart-inline__metric-note">{{this.primarySalesValue}}</span>
+                  <strong class="kpop-chart-inline__metric-value">{{this.primarySalesValue}}</strong>
+                  {{#if this.primarySalesNote}}
+                    <span class="kpop-chart-inline__metric-note">{{this.primarySalesNote}}</span>
+                  {{/if}}
                 </div>
               {{/if}}
               {{#if this.showStage}}
                 <div class="kpop-chart-inline__summary-metric">
                   <span class="kpop-chart-inline__metric-label">{{i18n "kpop_charts.inline.table.stage"}}</span>
                   <strong class="kpop-chart-inline__metric-value">{{this.stageCountLabel}} · {{this.stageWinLabel}}</strong>
-                  <span class="kpop-chart-inline__metric-note">{{this.stageShows}}</span>
-                  {{#if this.stageWinRows.length}}
-                    <div class="kpop-chart-inline__stage-wins">
-                      {{#each this.stageWinRows as |win|}}
-                        {{#if win.url}}
-                          <a
-                            class="kpop-chart-inline__stage-win"
-                            href={{win.url}}
-                            rel="noopener noreferrer"
-                            target="_blank"
-                          >{{win.show}} {{win.date}} {{i18n "kpop_charts.stage.result.win"}}</a>
-                        {{else}}
-                          <span class="kpop-chart-inline__stage-win">{{win.show}} {{win.date}} {{i18n "kpop_charts.stage.result.win"}}</span>
-                        {{/if}}
-                      {{/each}}
-                    </div>
-                  {{else if this.stageVideoUrl}}
-                    <a
-                      class="kpop-chart-inline__timeline-link"
-                      href={{this.stageVideoUrl}}
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >{{i18n "kpop_charts.stage.watch"}}</a>
-                  {{/if}}
                 </div>
               {{/if}}
             </div>
+
+            {{#if this.showStage}}
+              <div class="kpop-chart-inline__stage-strip">
+                {{#if this.stageShowItems.length}}
+                  <div class="kpop-chart-inline__stage-shows">
+                    {{#each this.stageShowItems as |show|}}
+                      <span class="kpop-chart-inline__stage-show">{{show}}</span>
+                    {{/each}}
+                  </div>
+                {{/if}}
+                {{#if this.stageWinRows.length}}
+                  <div class="kpop-chart-inline__stage-wins">
+                    {{#each this.stageWinRows as |win|}}
+                      {{#if win.url}}
+                        <a
+                          class="kpop-chart-inline__stage-win"
+                          href={{win.url}}
+                          rel="noopener noreferrer"
+                          target="_blank"
+                        >{{win.show}} {{win.date}} {{i18n "kpop_charts.stage.result.win"}}</a>
+                      {{else}}
+                        <span class="kpop-chart-inline__stage-win">{{win.show}} {{win.date}} {{i18n "kpop_charts.stage.result.win"}}</span>
+                      {{/if}}
+                    {{/each}}
+                  </div>
+                {{else if this.stageVideoUrl}}
+                  <a
+                    class="kpop-chart-inline__timeline-link"
+                    href={{this.stageVideoUrl}}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >{{i18n "kpop_charts.stage.watch"}}</a>
+                {{/if}}
+              </div>
+            {{/if}}
 
             {{#if (or this.showSales this.showIchart)}}
               <div class="kpop-chart-inline__summary-actions">

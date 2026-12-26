@@ -60,6 +60,7 @@ en:
         loading: "Loading chart…"
         tbd: "TBD"
         summary_fallback: "Chart summary"
+        album_title: "%{title}"
         table:
           dimension: "Category"
           result: "Result"
@@ -70,9 +71,9 @@ en:
         toggle:
           expand_detail: "Detailed ranking"
           collapse_detail: "Hide details"
-          expand_sales: "Show all sales scopes"
-          collapse_sales: "Hide all sales scopes"
-          expand_ichart: "Show iChart platforms"
+          expand_sales: "Sales scopes"
+          collapse_sales: "Hide sales scopes"
+          expand_ichart: "iChart platforms"
           collapse_ichart: "Hide iChart platforms"
         ichart:
           meta: "On chart %{days} days, peak #%{peak}"
