@@ -21,7 +21,9 @@ RSpec.describe "Kpop chart embed", type: :request do
     expect(body.dig("ichart", "score")).to eq(132)
     expect(body.dig("ichart", "pak_count")).to eq(0)
     expect(body.dig("ichart", "ak_count")).to eq(0)
-    expect(body.dig("sales", "rows").first["label"]).to eq("Hanteo 周间专辑榜")
+    expect(body.dig("sales", "rows").first["label"]).to eq(
+      I18n.t("kpop_charts.sources.hanteo_weekly_album"),
+    )
     expect(body.dig("stage", "count")).to eq(3)
   end
 
@@ -65,6 +67,14 @@ RSpec.describe "Kpop chart embed", type: :request do
     expect(body["empty"]).to eq(true)
     expect(body["album"]).to be_nil
     expect(body["ichart"]).to be_nil
+  end
+
+  it "returns 404 for a private message topic to an anonymous user" do
+    private_topic = Fabricate(:private_message_topic)
+
+    get "/kpop-charts/embed.json", params: { topic_id: private_topic.id }
+
+    expect(response.status).to eq(404)
   end
 
   it "is not available when the plugin is disabled" do

@@ -16,13 +16,15 @@ RSpec.describe DiscourseKpopCharts::FanPayloadBuilder do
     expect(payload.dig("album", "title")).to eq("BREAK EVEN")
     expect(payload.dig("ichart", "rank")).to eq(3)
     expect(payload.dig("ichart", "peak")).to eq(3)
-    expect(payload.dig("ichart", "source")).to eq("iChart 实时")
+    expect(payload.dig("ichart", "source")).to eq(
+      I18n.t("kpop_charts.sources.ichart_live"),
+    )
     expect(payload.dig("ichart", "song_id")).to eq("12345")
     expect(payload.dig("ichart", "score")).to eq(132)
     expect(payload.dig("ichart", "pak_count")).to eq(0)
     expect(payload.dig("ichart", "ak_count")).to eq(0)
     expect(payload.dig("sales", "rows").first).to include(
-      "label" => "Hanteo 周间专辑榜",
+      "label" => I18n.t("kpop_charts.sources.hanteo_weekly_album"),
       "rank" => 10,
       "score" => 4415,
       "sales_volume" => 3569,

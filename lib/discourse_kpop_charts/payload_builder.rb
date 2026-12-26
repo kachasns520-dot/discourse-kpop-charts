@@ -98,7 +98,8 @@ module DiscourseKpopCharts
           first = items.first
           {
             "source" => first["source_key"],
-            "label" => first["source_label"],
+            "label" =>
+              SourceLabel.for(first["source_key"], fallback: first["source_label"]),
             "cadence" => first["cadence"],
             "captured_at" => first["captured_at"],
             "total_count" => items.size,
@@ -117,7 +118,7 @@ module DiscourseKpopCharts
         "title" => row["title"],
         "artist" => row["artist_raw"],
         "is_new" => row["is_new"],
-        "url" => row["url"],
+        "url" => SourceLabel.safe_href(row["url"]),
         "captured_at" => row["captured_at"],
       }
     end

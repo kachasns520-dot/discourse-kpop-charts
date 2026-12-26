@@ -5,43 +5,13 @@ import { action } from "@ember/object";
 import { service } from "@ember/service";
 import { ajax } from "discourse/lib/ajax";
 import dIcon from "discourse/ui-kit/helpers/d-icon";
-import { fetchDraftMatch } from "../lib/kpop-chart-preview-cache.js";
+import I18n, { i18n } from "discourse-i18n";
+import { fetchDraftMatch, fetchEmbed } from "../lib/kpop-chart-preview-cache.js";
 import KpopChartInlineDetail from "./kpop-chart-inline-detail.gjs";
 
 const STYLES = ["table", "list", "timeline"];
 const SECTIONS = ["ichart", "sales", "stage"];
-const SALES_SCOPE_DEFINITIONS = [
-  {
-    key: "realtime",
-    label: "Hanteo 实时销量",
-    note: "实际零售张数 · 实时周期",
-  },
-  {
-    key: "daily",
-    label: "Hanteo 日榜销量",
-    note: "实际零售张数 · 单日周期",
-  },
-  {
-    key: "weekly",
-    label: "Hanteo 周榜（实际零售）",
-    note: "实际零售张数 · 自然周周期",
-  },
-  {
-    key: "monthly",
-    label: "Hanteo 月榜销量",
-    note: "实际零售张数 · 自然月周期",
-  },
-  {
-    key: "hanteo_detail",
-    label: "Hanteo 首周销量",
-    note: "发行后 7 日累计 · 非周榜",
-  },
-  {
-    key: "circle",
-    label: "Circle Chart 专辑出货量",
-    note: "出货量 · 非零售销量",
-  },
-];
+const STAGE_RESULTS = ["win", "candidate", "appearance"];
 
 export default class KpopChartInline extends Component {
   @service composer;
@@ -142,7 +112,10 @@ export default class KpopChartInline extends Component {
     if (!ichart) {
       return "";
     }
-    return `在榜 ${ichart.days} 天，峰值 #${ichart.peak}`;
+    return i18n("kpop_charts.inline.ichart.meta", {
+      days: ichart.days,
+      peak: ichart.peak,
+    });
   }
 
   get ichartPak() {
@@ -166,15 +139,68 @@ export default class KpopChartInline extends Component {
     return ichart ? `#${ichart.rank}` : "";
   }
 
+  get ichartToggleLabel() {
+    return this.ichartOpen
+      ? i18n("kpop_charts.inline.toggle.collapse_detail")
+      : i18n("kpop_charts.inline.toggle.expand_detail");
+  }
+
+  get ichartDrawerToggleLabel() {
+    return this.ichartOpen
+      ? i18n("kpop_charts.inline.toggle.collapse_ichart")
+      : i18n("kpop_charts.inline.toggle.expand_ichart");
+  }
+
+  get salesDrawerToggleLabel() {
+    return this.salesOpen
+      ? i18n("kpop_charts.inline.toggle.collapse_sales")
+      : i18n("kpop_charts.inline.toggle.expand_sales");
+  }
+
   get salesRows() {
     return this.payload?.sales?.rows || [];
   }
 
+  get salesScopeDefinitions() {
+    return [
+      {
+        key: "realtime",
+        label: i18n("kpop_charts.sales_scopes.realtime.label"),
+        note: i18n("kpop_charts.sales_scopes.realtime.note"),
+      },
+      {
+        key: "daily",
+        label: i18n("kpop_charts.sales_scopes.daily.label"),
+        note: i18n("kpop_charts.sales_scopes.daily.note"),
+      },
+      {
+        key: "weekly",
+        label: i18n("kpop_charts.sales_scopes.weekly.label"),
+        note: i18n("kpop_charts.sales_scopes.weekly.note"),
+      },
+      {
+        key: "monthly",
+        label: i18n("kpop_charts.sales_scopes.monthly.label"),
+        note: i18n("kpop_charts.sales_scopes.monthly.note"),
+      },
+      {
+        key: "hanteo_detail",
+        label: i18n("kpop_charts.sales_scopes.hanteo_detail.label"),
+        note: i18n("kpop_charts.sales_scopes.hanteo_detail.note"),
+      },
+      {
+        key: "circle",
+        label: i18n("kpop_charts.sales_scopes.circle.label"),
+        note: i18n("kpop_charts.sales_scopes.circle.note"),
+      },
+    ];
+  }
+
   get primarySalesScope() {
     return (
-      SALES_SCOPE_DEFINITIONS.find(
+      this.salesScopeDefinitions.find(
         (scope) => scope.key === this.primarySalesScopeKey
-      ) || SALES_SCOPE_DEFINITIONS[2]
+      ) || this.salesScopeDefinitions[2]
     );
   }
 
@@ -196,7 +222,7 @@ export default class KpopChartInline extends Component {
 
   get primarySalesValue() {
     const row = this.primarySalesRow;
-    return row ? this.salesVolumeLabel(row) : "待补";
+    return row ? this.salesVolumeLabel(row) : i18n("kpop_charts.inline.tbd");
   }
 
   get primarySalesRow() {
@@ -210,16 +236,20 @@ export default class KpopChartInline extends Component {
   }
 
   get salesScopes() {
-    return SALES_SCOPE_DEFINITIONS.map((scope) => {
-      const row = this.salesRows.find(
-        (item) => this.salesScopeKey(item) === scope.key
-      );
-      return {
-        ...scope,
-        available: Boolean(row),
-        value: row ? this.salesScopeValue(row, scope.key) : "待补",
-      };
-    }).filter((scope) => scope.available);
+    return this.salesScopeDefinitions
+      .map((scope) => {
+        const row = this.salesRows.find(
+          (item) => this.salesScopeKey(item) === scope.key
+        );
+        return {
+          ...scope,
+          available: Boolean(row),
+          value: row
+            ? this.salesScopeValue(row, scope.key)
+            : i18n("kpop_charts.inline.tbd"),
+        };
+      })
+      .filter((scope) => scope.available);
   }
 
   get summaryTitle() {
@@ -227,7 +257,9 @@ export default class KpopChartInline extends Component {
     if (title) {
       return `《${title}》`;
     }
-    return this.payload?.artist_names?.[0] || "成绩速览";
+    return (
+      this.payload?.artist_names?.[0] || i18n("kpop_charts.inline.summary_fallback")
+    );
   }
 
   get summaryArtist() {
@@ -247,7 +279,7 @@ export default class KpopChartInline extends Component {
       .map((row) => {
         const volume =
           row.sales_volume != null && row.sales_volume > 0
-            ? ` · ${Number(row.sales_volume).toLocaleString("zh-CN")} 张`
+            ? ` · ${this.salesVolumeLabel(row)}`
             : "";
         return `${row.label} #${row.rank}${volume}`;
       })
@@ -259,31 +291,41 @@ export default class KpopChartInline extends Component {
   }
 
   get stageCountLabel() {
-    return this.stage ? `${this.stage.count} 场` : "";
+    return this.stage
+      ? i18n("kpop_charts.stage.shows_count", { value: this.stage.count })
+      : "";
   }
 
   get stageWinLabel() {
-    return this.stage ? `${this.stage.wins} 个一位` : "";
+    return this.stage
+      ? i18n("kpop_charts.stage.wins_count", { value: this.stage.wins })
+      : "";
   }
 
   get stageLabel() {
     if (!this.stage) {
       return "";
     }
-    return `${this.stage.count} 场舞台，${this.stage.wins} 个一位`;
+    return i18n("kpop_charts.stage.summary", {
+      value: this.stage.count,
+      wins: this.stage.wins,
+    });
   }
 
   get stageShows() {
-    return [...new Set(
-      (this.stage?.shows || [])
-        .map((show) => show.show)
-        .filter(Boolean)
-    )].join(" · ");
+    return [
+      ...new Set(
+        (this.stage?.shows || [])
+          .map((show) => show.show)
+          .filter(Boolean)
+      ),
+    ].join(" · ");
   }
 
   get stageVideoUrl() {
     return (
-      this.stage?.shows?.find((show) => show.result === "win" && show.url)?.url ||
+      this.stage?.shows?.find((show) => show.result === "win" && show.url)
+        ?.url ||
       this.stage?.shows?.find((show) => show.url)?.url ||
       ""
     );
@@ -305,14 +347,55 @@ export default class KpopChartInline extends Component {
     );
   }
 
+  get timelineIchartText() {
+    if (!this.showIchart) {
+      return "";
+    }
+    return i18n("kpop_charts.inline.timeline.ichart", {
+      label: this.ichartLabel,
+      meta: this.ichartMeta,
+      pak: this.ichartPak,
+      ak: this.ichartAk,
+    });
+  }
+
+  get timelineSalesText() {
+    if (!this.showSales) {
+      return "";
+    }
+    return i18n("kpop_charts.inline.timeline.sales", {
+      sales: this.salesLabel,
+    });
+  }
+
+  get timelineStageText() {
+    if (!this.showStage) {
+      return "";
+    }
+    return i18n("kpop_charts.inline.timeline.stage", {
+      stage: this.stageLabel,
+      shows: this.stageShows,
+    });
+  }
+
+  get previewEmptyText() {
+    return i18n("kpop_charts.inline.preview_empty");
+  }
+
+  formatNumber(value) {
+    const locale = I18n.currentLocale?.()?.replace("_", "-") || undefined;
+    try {
+      return new Intl.NumberFormat(locale).format(value);
+    } catch {
+      return new Intl.NumberFormat().format(value);
+    }
+  }
+
   resultLabel(result) {
-    if (result === "win") {
-      return "1 位";
+    if (STAGE_RESULTS.includes(result)) {
+      return i18n(`kpop_charts.stage.result.${result}`);
     }
-    if (result === "candidate") {
-      return "1 位候补";
-    }
-    return "打歌舞台";
+    return i18n("kpop_charts.stage.result.appearance");
   }
 
   salesScopeKey(row) {
@@ -322,23 +405,19 @@ export default class KpopChartInline extends Component {
       return "circle";
     }
     if (source.includes("hanteo")) {
-      if (
-        source.includes("detail") ||
-        source.includes("initial") ||
-        label.includes("首周")
-      ) {
+      if (source.includes("detail") || source.includes("initial")) {
         return "hanteo_detail";
       }
-      if (source.includes("month") || label.includes("月")) {
+      if (source.includes("month")) {
         return "monthly";
       }
-      if (source.includes("daily") || label.includes("日")) {
+      if (source.includes("daily")) {
         return "daily";
       }
-      if (source.includes("real") || label.includes("实时")) {
+      if (source.includes("real")) {
         return "realtime";
       }
-      if (source.includes("week") || label.includes("周")) {
+      if (source.includes("week")) {
         return "weekly";
       }
     }
@@ -348,9 +427,9 @@ export default class KpopChartInline extends Component {
   salesScopeValue(row, scopeKey) {
     const volume = Number(row.sales_volume);
     if (!(volume > 0)) {
-      return "待补";
+      return i18n("kpop_charts.inline.tbd");
     }
-    const count = `${volume.toLocaleString("zh-CN")} 张`;
+    const count = this.salesVolumeLabel(row);
     const rank = Number(row.rank);
     if (
       ["realtime", "daily", "weekly", "monthly"].includes(scopeKey) &&
@@ -363,7 +442,11 @@ export default class KpopChartInline extends Component {
 
   salesVolumeLabel(row) {
     const volume = Number(row.sales_volume);
-    return volume > 0 ? `${volume.toLocaleString("zh-CN")} 张` : "待补";
+    return volume > 0
+      ? i18n("kpop_charts.units.sales", {
+          value: this.formatNumber(volume),
+        })
+      : i18n("kpop_charts.inline.tbd");
   }
 
   async prefetchDetail() {
@@ -460,7 +543,7 @@ export default class KpopChartInline extends Component {
     }
 
     try {
-      this.payload = await ajax("/kpop-charts/embed.json", { data });
+      this.payload = await fetchEmbed(data);
     } catch {
       this.payload = null;
     } finally {
@@ -468,7 +551,6 @@ export default class KpopChartInline extends Component {
       if (this.openPanel === "ichart" && !this.showIchart) {
         this.openPanel = null;
       }
-      this.prefetchDetail();
     }
   }
 
@@ -476,22 +558,22 @@ export default class KpopChartInline extends Component {
     <div class="kpop-chart-inline" ...attributes>
       {{#if this.loading}}
         {{#if this.isPreview}}
-          <p class="kpop-chart-inline__notice">正在读取榜单…</p>
+          <p class="kpop-chart-inline__notice">{{i18n "kpop_charts.inline.loading"}}</p>
         {{/if}}
       {{else if this.hasData}}
         {{#if this.isTable}}
           <table class="kpop-chart-inline__table">
             <thead>
               <tr>
-                <th>维度</th>
-                <th>成绩</th>
-                <th>补充</th>
+                <th>{{i18n "kpop_charts.inline.table.dimension"}}</th>
+                <th>{{i18n "kpop_charts.inline.table.result"}}</th>
+                <th>{{i18n "kpop_charts.inline.table.extra"}}</th>
               </tr>
             </thead>
             <tbody>
               {{#if this.showIchart}}
                 <tr>
-                  <th scope="row">音源</th>
+                  <th scope="row">{{i18n "kpop_charts.inline.table.audio"}}</th>
                   <td>{{this.ichartLabel}}</td>
                   <td>
                     {{this.ichartMeta}}
@@ -505,7 +587,7 @@ export default class KpopChartInline extends Component {
                       type="button"
                       {{on "click" this.toggleIchart}}
                     >
-                      {{if this.ichartOpen "收起详细" "详细排行"}}
+                      {{this.ichartToggleLabel}}
                     </button>
                   </td>
                 </tr>
@@ -525,14 +607,14 @@ export default class KpopChartInline extends Component {
               {{/if}}
               {{#if this.showSales}}
                 <tr>
-                  <th scope="row">销量</th>
+                  <th scope="row">{{i18n "kpop_charts.inline.table.sales"}}</th>
                   <td>{{this.salesLabel}}</td>
                   <td></td>
                 </tr>
               {{/if}}
               {{#if this.showStage}}
                 <tr>
-                  <th scope="row">打歌</th>
+                  <th scope="row">{{i18n "kpop_charts.inline.table.stage"}}</th>
                   <td>{{this.stageLabel}}</td>
                   <td>{{this.stageShows}}</td>
                 </tr>
@@ -542,9 +624,7 @@ export default class KpopChartInline extends Component {
         {{else if this.isTimeline}}
           {{#if this.showIchart}}
             <p class="kpop-chart-inline__prose">
-              具体来看，音源端最高冲上
-              <strong>{{this.ichartLabel}}</strong>
-              （{{this.ichartMeta}}，PAK {{this.ichartPak}}，AK {{this.ichartAk}}）。
+              {{this.timelineIchartText}}
             </p>
             <button
               aria-expanded={{if this.ichartOpen "true" "false"}}
@@ -552,7 +632,7 @@ export default class KpopChartInline extends Component {
               type="button"
               {{on "click" this.toggleIchart}}
             >
-              {{if this.ichartOpen "收起详细" "详细排行"}}
+              {{this.ichartToggleLabel}}
             </button>
             {{#if this.ichartOpen}}
               <div class="kpop-chart-inline__detail">
@@ -566,12 +646,12 @@ export default class KpopChartInline extends Component {
           {{/if}}
           {{#if this.showSales}}
             <p class="kpop-chart-inline__prose">
-              实体销量 <strong>{{this.salesLabel}}</strong>{{#if this.showStage}}；打歌端累计
-                <strong>{{this.stageLabel}}</strong>（{{this.stageShows}}）{{/if}}。
+              {{this.timelineSalesText}}
             </p>
-          {{else if this.showStage}}
+          {{/if}}
+          {{#if this.showStage}}
             <p class="kpop-chart-inline__prose">
-              打歌端累计 <strong>{{this.stageLabel}}</strong>（{{this.stageShows}}）。
+              {{this.timelineStageText}}
             </p>
           {{/if}}
           {{#if this.timelineShows.length}}
@@ -587,7 +667,7 @@ export default class KpopChartInline extends Component {
                       href={{show.url}}
                       rel="noopener noreferrer"
                       target="_blank"
-                    >看舞台</a>
+                    >{{i18n "kpop_charts.stage.watch"}}</a>
                   {{/if}}
                 </span>
               {{/each}}
@@ -622,7 +702,7 @@ export default class KpopChartInline extends Component {
               {{/if}}
               {{#if this.showStage}}
                 <div class="kpop-chart-inline__summary-metric">
-                  <span class="kpop-chart-inline__metric-label">打歌舞台</span>
+                  <span class="kpop-chart-inline__metric-label">{{i18n "kpop_charts.inline.table.stage"}}</span>
                   <strong class="kpop-chart-inline__metric-value">{{this.stageCountLabel}} · {{this.stageWinLabel}}</strong>
                   <span class="kpop-chart-inline__metric-note">{{this.stageShows}}</span>
                   {{#if this.stageWinRows.length}}
@@ -634,9 +714,9 @@ export default class KpopChartInline extends Component {
                             href={{win.url}}
                             rel="noopener noreferrer"
                             target="_blank"
-                          >{{win.show}} {{win.date}} 1位</a>
+                          >{{win.show}} {{win.date}} {{i18n "kpop_charts.stage.result.win"}}</a>
                         {{else}}
-                          <span class="kpop-chart-inline__stage-win">{{win.show}} {{win.date}} 1位</span>
+                          <span class="kpop-chart-inline__stage-win">{{win.show}} {{win.date}} {{i18n "kpop_charts.stage.result.win"}}</span>
                         {{/if}}
                       {{/each}}
                     </div>
@@ -646,7 +726,7 @@ export default class KpopChartInline extends Component {
                       href={{this.stageVideoUrl}}
                       rel="noopener noreferrer"
                       target="_blank"
-                    >看舞台</a>
+                    >{{i18n "kpop_charts.stage.watch"}}</a>
                   {{/if}}
                 </div>
               {{/if}}
@@ -661,9 +741,9 @@ export default class KpopChartInline extends Component {
                     type="button"
                     {{on "click" this.toggleSales}}
                   >
-                    {{if this.salesOpen "收起全部销量口径" "展开全部销量口径"}}
+                    {{this.salesDrawerToggleLabel}}
                     <span class="kpop-chart-inline__drawer-icon {{if this.salesOpen 'is-open'}}">
-                      {{dIcon "chevron-down"}}
+                      {{dIcon "angle-down"}}
                     </span>
                   </button>
                 {{/if}}
@@ -674,9 +754,9 @@ export default class KpopChartInline extends Component {
                     type="button"
                     {{on "click" this.toggleIchart}}
                   >
-                    {{if this.ichartOpen "收起 iChart 平台明细" "展开 iChart 平台明细"}}
+                    {{this.ichartDrawerToggleLabel}}
                     <span class="kpop-chart-inline__drawer-icon {{if this.ichartOpen 'is-open'}}">
-                      {{dIcon "chevron-down"}}
+                      {{dIcon "angle-down"}}
                     </span>
                   </button>
                 {{/if}}
@@ -686,8 +766,8 @@ export default class KpopChartInline extends Component {
             {{#if this.salesOpen}}
               <div class="kpop-chart-inline__drawer">
                 <div class="kpop-chart-inline__drawer-head">
-                  <span class="kpop-chart-inline__drawer-title">全部销量口径</span>
-                  <span class="kpop-chart-inline__drawer-note">区分零售销量 / 出货量 / 各统计周期</span>
+                  <span class="kpop-chart-inline__drawer-title">{{i18n "kpop_charts.inline.sales_drawer.title"}}</span>
+                  <span class="kpop-chart-inline__drawer-note">{{i18n "kpop_charts.inline.sales_drawer.note"}}</span>
                 </div>
                 <ul class="kpop-chart-inline__sales-list">
                   {{#each this.salesScopes as |scope|}}
@@ -706,8 +786,8 @@ export default class KpopChartInline extends Component {
             {{#if this.ichartOpen}}
               <div class="kpop-chart-inline__drawer">
                 <div class="kpop-chart-inline__drawer-head">
-                  <span class="kpop-chart-inline__drawer-title">iChart 平台明细</span>
-                  <span class="kpop-chart-inline__drawer-note">仅含平台、榜单、涨跌、名次</span>
+                  <span class="kpop-chart-inline__drawer-title">{{i18n "kpop_charts.inline.ichart.drawer_title"}}</span>
+                  <span class="kpop-chart-inline__drawer-note">{{i18n "kpop_charts.inline.ichart.drawer_note"}}</span>
                 </div>
                 <KpopChartInlineDetail
                   @loading={{this.detailLoading}}
@@ -720,7 +800,7 @@ export default class KpopChartInline extends Component {
         {{/if}}
       {{else if this.isPreview}}
         <p class="kpop-chart-inline__notice">
-          这里暂时没有榜单数据，发布后会自动更新。
+          {{this.previewEmptyText}}
         </p>
       {{/if}}
     </div>

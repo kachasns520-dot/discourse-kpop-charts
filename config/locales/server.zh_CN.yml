@@ -2,12 +2,56 @@ zh_CN:
   site_settings:
     kpop_charts_enabled: "启用 K-pop 榜单"
     kpop_charts_topic_footer_enabled: "在话题底部显示 K-pop 榜单"
+    kpop_charts_inline_enabled: "启用正文 [kpop-chart] 榜单块"
+    kpop_charts_inline_default_style: "正文榜单块默认样式"
     kpop_charts_max_rows: "每个榜单区块最多显示几行"
+    kpop_charts_auto_sync_enabled: "启用定时榜单抓取"
+    kpop_charts_realtime_sync_minutes: "实时榜同步间隔（分钟）"
+    kpop_charts_daily_sync_hours: "日榜同步间隔（小时）"
+    kpop_charts_weekly_sync_hours: "周榜同步间隔（小时）"
+    kpop_charts_monthly_sync_hours: "月榜同步间隔（小时）"
+    kpop_charts_circle_sync_hours: "Circle Chart 同步间隔（小时）"
+    kpop_charts_match_category_id: "榜单匹配复核使用的分类 ID"
+    kpop_charts_match_batch_size: "榜单匹配批处理数量"
+    kpop_charts_match_confidence: "自动接受匹配的最低置信度"
     kpop_charts_retention_days: "榜单快照保留天数，超过后会清理非最新记录"
+  kpop_charts:
+    sources:
+      ichart_live: "iChart 实时榜"
+      hanteo_real_album: "Hanteo 实时专辑榜"
+      hanteo_daily_album: "Hanteo 日间专辑榜"
+      hanteo_weekly_album: "Hanteo 周间专辑榜"
+      hanteo_monthly_album: "Hanteo 月间专辑榜"
+      hanteo_detail_album: "Hanteo 首周销量"
+      youtube_stage: "YouTube 打歌舞台"
+      circle_album_album_cnt: "Circle Chart 专辑出货量"
+    ichart_detail:
+      platforms:
+        melon: "Melon"
+        genie: "Genie"
+        youtube_music: "YouTube Music"
+        spotify: "Spotify"
+        flo: "FLO"
+        bugs: "Bugs"
+        vibe: "VIBE"
+        ichart: "iChart"
+      charts:
+        daily: "日榜"
+        weekly: "周榜"
+        realtime: "实时榜"
+        popular: "热门歌曲"
+        kr_top50: "韩国 TOP 50"
+        hourly_popular: "24 小时热门"
+        today_top100: "今日 TOP 100"
+    stage:
+      results:
+        win: "1 位"
+        candidate: "1 位候补"
+        appearance: "打歌舞台"
   system_messages:
     kpop_charts_sync_failed:
-      subject_template: "iChart 数据同步失败"
+      subject_template: "K-pop 榜单数据同步失败"
       text_body_template: |
-        iChart 数据同步失败，成绩块可能已经停止更新。
+        K-pop 榜单数据同步失败，成绩块可能已经停止更新。
 
         错误信息：%{error}

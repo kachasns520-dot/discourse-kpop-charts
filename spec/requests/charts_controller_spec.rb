@@ -17,6 +17,14 @@ RSpec.describe "Kpop charts topic payload", type: :request do
     expect(body["context"]).to be_present
   end
 
+  it "returns 404 for a private message topic to an anonymous user" do
+    private_topic = Fabricate(:private_message_topic)
+
+    get "/kpop-charts/topic/#{private_topic.id}.json"
+
+    expect(response.status).to eq(404)
+  end
+
   it "returns 404 when the plugin is disabled" do
     SiteSetting.kpop_charts_enabled = false
 

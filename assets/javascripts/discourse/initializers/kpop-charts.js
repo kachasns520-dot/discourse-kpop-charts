@@ -31,7 +31,7 @@ export default apiInitializer((api) => {
   });
 
   api.decorateCookedElement((cooked, helper) => {
-    if (!helper?.renderGlimmer) {
+    if (!helper?.renderGlimmer || !siteSettings.kpop_charts_inline_enabled) {
       return;
     }
 

@@ -1,10 +1,57 @@
 en:
   site_settings:
+    kpop_charts_enabled: "Enable K-pop charts"
+    kpop_charts_topic_footer_enabled: "Show the K-pop chart footer on topics"
+    kpop_charts_inline_enabled: "Enable inline [kpop-chart] blocks"
+    kpop_charts_inline_default_style: "Default inline chart layout"
+    kpop_charts_max_rows: "Maximum rows shown per chart block"
+    kpop_charts_auto_sync_enabled: "Enable scheduled chart syncing"
+    kpop_charts_realtime_sync_minutes: "Real-time chart sync interval (minutes)"
+    kpop_charts_daily_sync_hours: "Daily chart sync interval (hours)"
+    kpop_charts_weekly_sync_hours: "Weekly chart sync interval (hours)"
+    kpop_charts_monthly_sync_hours: "Monthly chart sync interval (hours)"
+    kpop_charts_circle_sync_hours: "Circle Chart sync interval (hours)"
+    kpop_charts_match_category_id: "Category ID used for chart match review"
+    kpop_charts_match_batch_size: "Snapshot match batch size"
+    kpop_charts_match_confidence: "Minimum confidence for automatic match acceptance"
     kpop_charts_retention_days: "Days to keep non-latest chart snapshots"
+  kpop_charts:
+    sources:
+      ichart_live: "iChart real-time"
+      hanteo_real_album: "Hanteo real-time album chart"
+      hanteo_daily_album: "Hanteo daily album chart"
+      hanteo_weekly_album: "Hanteo weekly album chart"
+      hanteo_monthly_album: "Hanteo monthly album chart"
+      hanteo_detail_album: "Hanteo first-week sales"
+      youtube_stage: "YouTube music shows"
+      circle_album_album_cnt: "Circle Chart album shipments"
+    ichart_detail:
+      platforms:
+        melon: "Melon"
+        genie: "Genie"
+        youtube_music: "YouTube Music"
+        spotify: "Spotify"
+        flo: "FLO"
+        bugs: "Bugs"
+        vibe: "VIBE"
+        ichart: "iChart"
+      charts:
+        daily: "Daily chart"
+        weekly: "Weekly chart"
+        realtime: "Real-time chart"
+        popular: "Popular songs"
+        kr_top50: "Korea TOP 50"
+        hourly_popular: "24-hour popular"
+        today_top100: "Today TOP 100"
+    stage:
+      results:
+        win: "1st"
+        candidate: "1st nominee"
+        appearance: "Music show"
   system_messages:
     kpop_charts_sync_failed:
-      subject_template: "iChart sync failed"
+      subject_template: "K-pop chart sync failed"
       text_body_template: |
-        The iChart data sync failed and the chart block may be out of date.
+        A K-pop chart data sync failed and the chart block may be out of date.
 
         Error: %{error}

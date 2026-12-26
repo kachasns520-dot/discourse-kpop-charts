@@ -97,7 +97,8 @@ module DiscourseKpopCharts
         "score" => best["score"],
         "pak_count" => best["pak_count"].to_i,
         "ak_count" => best["ak_count"].to_i,
-        "source" => best["source_label"].presence || "iChart",
+        "source" =>
+          SourceLabel.for(best["source_key"], fallback: best["source_label"].presence || "iChart"),
         "source_key" => best["source_key"],
         "song_id" => best["url"].to_s[/\/song\/(\d+)/, 1],
         "platform_count" => source_count,
@@ -113,7 +114,7 @@ module DiscourseKpopCharts
         best = items.min_by { |row| row["rank"].to_i }
         {
           "source" => best["source_key"],
-          "label" => best["source_label"],
+          "label" => SourceLabel.for(best["source_key"], fallback: best["source_label"]),
           "rank" => best["rank"],
           "score" => best["score"],
           "sales_volume" => best["sales_volume"].to_i,
@@ -142,8 +143,12 @@ module DiscourseKpopCharts
             "show" => record.show_name,
             "date" => record.performed_on.iso8601,
             "result" => record.result,
-            "note" => record.note,
-            "url" => record.source_url,
+            "note" =>
+              I18n.t(
+                "kpop_charts.stage.results.#{record.result}",
+                default: record.note,
+              ),
+            "url" => SourceLabel.safe_href(record.source_url),
           }
         end,
       }
@@ -155,7 +160,7 @@ module DiscourseKpopCharts
         best = items.min_by { |row| row["rank"].to_i }
         {
           "source" => best["source_key"],
-          "label" => best["source_label"],
+          "label" => SourceLabel.for(best["source_key"], fallback: best["source_label"]),
           "cadence" => best["cadence"],
           "rank" => best["rank"],
           "peak" => best["peak"],

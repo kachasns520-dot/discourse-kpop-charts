@@ -35,6 +35,13 @@ RSpec.describe PrettyText do
     expect(html).to include('data-artist="scriptalert(1)/script"')
   end
 
+  it "ignores event handler attributes inside malformed values" do
+    html = PrettyText.cook("[kpop-chart id=\"1' onerror='alert(1)'\"]")
+
+    expect(html).not_to include("onerror")
+    expect(html).to include('<div class="kpop-chart-embed"></div>')
+  end
+
   it "does not match an inline occurrence" do
     html = PrettyText.cook("前 [kpop-chart] 后")
 

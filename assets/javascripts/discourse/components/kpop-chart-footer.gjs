@@ -5,16 +5,9 @@ import { on } from "@ember/modifier";
 import { action } from "@ember/object";
 import { service } from "@ember/service";
 import { ajax } from "discourse/lib/ajax";
+import I18n, { i18n } from "discourse-i18n";
 
-const LABELS = {
-  title: "K-pop 榜单",
-  albumCharts: "专辑销量",
-  trackCharts: "收录曲音源",
-  artistOther: "艺人其他在榜",
-  emptyAlbum: "本专辑暂未进榜",
-  updated: "更新于",
-  peak: "峰值",
-};
+const CADENCES = ["hourly", "daily", "weekly", "monthly", "release"];
 
 export default class KpopChartFooter extends Component {
   @service siteSettings;
@@ -23,14 +16,24 @@ export default class KpopChartFooter extends Component {
   @tracked tabs = [];
   @tracked activeTab = null;
   @tracked expandedGroups = [];
-
   @tracked loading = true;
-
-  labels = LABELS;
 
   constructor() {
     super(...arguments);
     this.load();
+  }
+
+  get labels() {
+    return {
+      title: i18n("kpop_charts.footer.title"),
+      albumCharts: i18n("kpop_charts.footer.album_charts"),
+      trackCharts: i18n("kpop_charts.footer.track_charts"),
+      artistOther: i18n("kpop_charts.footer.artist_other"),
+      emptyAlbum: i18n("kpop_charts.footer.empty_album"),
+      emptyArtist: i18n("kpop_charts.footer.empty_artist"),
+      updated: i18n("kpop_charts.footer.updated"),
+      peak: i18n("kpop_charts.footer.peak"),
+    };
   }
 
   get topicId() {
@@ -63,11 +66,15 @@ export default class KpopChartFooter extends Component {
     if (!this.payload?.updated_at) {
       return "";
     }
-    return new Date(this.payload.updated_at).toLocaleString();
+    const locale = I18n.currentLocale?.()?.replace("_", "-") || undefined;
+    return new Date(this.payload.updated_at).toLocaleString(locale);
   }
 
   async load() {
-    if (!this.siteSettings.kpop_charts_topic_footer_enabled) {
+    if (
+      !this.siteSettings.kpop_charts_enabled ||
+      !this.siteSettings.kpop_charts_topic_footer_enabled
+    ) {
       this.loading = false;
       return;
     }
@@ -103,7 +110,15 @@ export default class KpopChartFooter extends Component {
   }
 
   totalLabel(count) {
-    return `共 ${count} 首`;
+    return i18n("kpop_charts.footer.total", { count });
+  }
+
+  cadenceLabel(cadence) {
+    const value = String(cadence || "");
+    if (!CADENCES.includes(value)) {
+      return value;
+    }
+    return i18n(`kpop_charts.cadence.${value}`);
   }
 
   @action
@@ -111,8 +126,6 @@ export default class KpopChartFooter extends Component {
     this.activeTab = key;
     this.tabs = this.tabs.map((tab) => ({ ...tab, active: tab.key === key }));
   }
-
-
 
   @action
   toggleGroup(source) {
@@ -143,13 +156,28 @@ export default class KpopChartFooter extends Component {
     const artistOther = payload?.artist_other || [];
 
     if (albumCharts.length) {
-      tabs.push({ key: "album", label: LABELS.albumCharts, groups: albumCharts, active: tabs.length === 0 });
+      tabs.push({
+        key: "album",
+        label: this.labels.albumCharts,
+        groups: albumCharts,
+        active: tabs.length === 0,
+      });
     }
     if (trackCharts.length) {
-      tabs.push({ key: "track", label: LABELS.trackCharts, groups: trackCharts, active: tabs.length === 0 });
+      tabs.push({
+        key: "track",
+        label: this.labels.trackCharts,
+        groups: trackCharts,
+        active: tabs.length === 0,
+      });
     }
     if (artistOther.length) {
-      tabs.push({ key: "artist", label: LABELS.artistOther, groups: artistOther, active: tabs.length === 0 });
+      tabs.push({
+        key: "artist",
+        label: this.labels.artistOther,
+        groups: artistOther,
+        active: tabs.length === 0,
+      });
     }
     return tabs;
   }
@@ -188,7 +216,7 @@ export default class KpopChartFooter extends Component {
               <div class="kpop-chart-footer__group">
                 <div class="kpop-chart-footer__group-head">
                   <span class="kpop-chart-footer__source">{{group.label}}</span>
-                  <span class="kpop-chart-footer__cadence">{{group.cadence}}</span>
+                  <span class="kpop-chart-footer__cadence">{{this.cadenceLabel group.cadence}}</span>
                 </div>
                 <ol class="kpop-chart-footer__list">
                   {{#each group.rows as |row index|}}

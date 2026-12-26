@@ -6,37 +6,17 @@ RSpec.describe "Kpop chart sync", type: :request do
   before { SiteSetting.kpop_charts_enabled = true }
   after { SiteSetting.kpop_charts_enabled = false }
 
-  it "lets an admin trigger the chart syncs" do
+  it "queues the chart sync job for an admin" do
     sign_in(Fabricate(:admin))
-    allow(DiscourseKpopCharts::IchartImporter).to receive(:sync!).and_return(
-      { sources: 1, rows: 57, skipped: 0, errors: [] },
-    )
 
-    allow(DiscourseKpopCharts::HanteoSync).to receive(:sync!).and_return(
-      { sources: 4, rows: 400, skipped: 0, errors: [] },
-    )
-
-    allow(DiscourseKpopCharts::HanteoDetailSync).to receive(:sync!).and_return(
-      { sources: 1, rows: 95, skipped: 0, errors: [] },
-    )
-
-    allow(DiscourseKpopCharts::StageSync).to receive(:sync!).and_return(
-      { sources: 1, rows: 21, skipped: 0, errors: [] },
-    )
-
-    allow(DiscourseKpopCharts::CircleSync).to receive(:sync!).and_return(
-      { sources: 1, rows: 100, skipped: 0, errors: [] },
-    )
+    allow(Jobs).to receive(:enqueue).with(:kpop_charts_sync_all).and_return(nil)
 
     post "/kpop-charts/sync"
 
-    expect(response.status).to eq(200)
+    expect(Jobs).to have_received(:enqueue).with(:kpop_charts_sync_all)
+    expect(response.status).to eq(202)
     body = JSON.parse(response.body)
-    expect(body.dig("ichart", "rows")).to eq(57)
-    expect(body.dig("hanteo", "rows")).to eq(400)
-    expect(body.dig("hanteo_detail", "rows")).to eq(95)
-    expect(body.dig("stage", "rows")).to eq(21)
-    expect(body.dig("circle", "rows")).to eq(100)
+    expect(body["queued"]).to eq(true)
   end
 
   it "rejects a non-admin user" do

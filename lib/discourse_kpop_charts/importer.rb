@@ -34,6 +34,28 @@ module DiscourseKpopCharts
       summary[:sources] += 1
       return if rows.empty?
 
+      raw_rows =
+        rows.select do |row|
+          row["rank"].to_i.positive? && row["title"].to_s.strip.present? &&
+            row["artist"].to_s.strip.present?
+        end
+      summary[:skipped] += rows.size - raw_rows.size
+
+      if raw_rows.empty?
+        message = "source returned no valid rows"
+        source.update_columns(last_error: message)
+        summary[:errors] << { source: key, error: message }
+        return
+      end
+
+      ranks = raw_rows.map { |row| row["rank"].to_i }
+      if ranks.uniq.size != ranks.size
+        message = "source returned duplicate ranks"
+        source.update_columns(last_error: message)
+        summary[:errors] << { source: key, error: message }
+        return
+      end
+
       matcher = AliasMatcher.new
       album_matcher = AlbumMatcher.new
 
@@ -46,18 +68,14 @@ module DiscourseKpopCharts
             .to_a
             .group_by(&:song_key)
             .transform_values(&:last)
-        peaks = source.snapshots.group(:song_key).minimum(:rank)
+        peaks = source.snapshots.where.not(captured_at: captured_at).group(:song_key).minimum(:rank)
 
         source.snapshots.update_all(latest: false)
 
-        rows.each do |row|
+        raw_rows.each do |row|
           rank = row["rank"].to_i
           title = row["title"].to_s.strip
           artist_raw = row["artist"].to_s.strip
-          if rank <= 0 || title.blank? || artist_raw.blank?
-            summary[:skipped] += 1
-            next
-          end
 
           artist = matcher.match_one(artist_raw)
           artist_key = artist&.key
@@ -100,7 +118,7 @@ module DiscourseKpopCharts
             sales_volume: row["sales_volume"].to_i,
             pak_count: row["pak_count"].to_i,
             ak_count: row["ak_count"].to_i,
-            source_url: row["url"],
+            source_url: safe_url(row["url"]),
             latest: true,
             match_status: album.present? ? "auto" : "unmatched",
             match_confidence: album.present? ? 1.0 : nil,
@@ -120,6 +138,17 @@ module DiscourseKpopCharts
       source&.update_columns(last_error: e.message.to_s[0, 1000])
       summary[:errors] << { source: key, error: e.message }
       Rails.logger.warn("[kpop-charts] import #{key} failed: #{e.message}")
+    end
+
+    def safe_url(value)
+      return nil if value.blank?
+
+      uri = URI.parse(value.to_s)
+      return value.to_s if %w[http https].include?(uri.scheme) && uri.host.present?
+
+      nil
+    rescue URI::InvalidURIError
+      nil
     end
 
     def parse_time(value)

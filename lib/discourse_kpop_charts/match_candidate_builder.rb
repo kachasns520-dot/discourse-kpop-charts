@@ -55,6 +55,8 @@ module DiscourseKpopCharts
       return albums if @category_id.blank?
 
       allowed = category_album_keys
+      return albums if allowed.empty?
+
       albums.select { |album| allowed.include?(album.key) }
     end
 

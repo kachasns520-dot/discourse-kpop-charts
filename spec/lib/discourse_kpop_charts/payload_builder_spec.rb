@@ -103,7 +103,9 @@ RSpec.describe DiscourseKpopCharts::PayloadBuilder do
 
     expect(payload.dig("context", "kind")).to eq("album")
     expect(payload.dig("album", "title")).to eq("BREAK EVEN")
-    expect(payload.dig("album", "album_charts").first["label"]).to eq("Hanteo 周间专辑榜")
+    expect(payload.dig("album", "album_charts").first["label"]).to eq(
+      I18n.t("kpop_charts.sources.hanteo_weekly_album"),
+    )
     expect(payload.dig("album", "track_charts").first["label"]).to eq("Melon TOP100")
     expect(payload["artist_other"].first["label"]).to eq("Melon TOP100")
     expect(payload["empty"]).to eq(false)

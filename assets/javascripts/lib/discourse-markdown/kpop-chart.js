@@ -40,7 +40,13 @@ function renderToken(token) {
 }
 
 export function setup(helper) {
-  helper.allowList(["div.kpop-chart-embed", "div[data-*]"]);
+  helper.allowList([
+    "div.kpop-chart-embed",
+    "div[data-artist]",
+    "div[data-album]",
+    "div[data-style]",
+    "div[data-sections]",
+  ]);
 
   helper.registerPlugin((md) => {
     md.block.ruler.before(

@@ -14,3 +14,111 @@ en:
         peak: "Peak"
         total: "%{count} songs"
         no_data: "No chart data"
+      cadence:
+        hourly: "Hourly"
+        daily: "Daily"
+        weekly: "Weekly"
+        monthly: "Monthly"
+        release: "Release"
+      sales_scopes:
+        realtime:
+          label: "Hanteo real-time sales"
+          note: "Actual retail copies · real-time period"
+        daily:
+          label: "Hanteo daily sales"
+          note: "Actual retail copies · single day"
+        weekly:
+          label: "Hanteo weekly sales (retail)"
+          note: "Actual retail copies · calendar week"
+        monthly:
+          label: "Hanteo monthly sales"
+          note: "Actual retail copies · calendar month"
+        hanteo_detail:
+          label: "Hanteo first-week sales"
+          note: "First 7 days after release · not a weekly chart"
+        circle:
+          label: "Circle Chart album shipments"
+          note: "Shipments · not retail sales"
+      stage:
+        result:
+          win: "1st"
+          candidate: "1st nominee"
+          appearance: "Music show"
+        shows_count: "%{value} shows"
+        wins_count: "%{value} wins"
+        summary: "%{value} shows, %{wins} wins"
+        watch: "Watch stage"
+      detail:
+        loading: "Loading detailed ranking…"
+        platform: "Platform"
+        chart: "Chart"
+        change: "Change"
+        rank: "Rank"
+      units:
+        sales: "%{value} copies"
+      inline:
+        loading: "Loading chart…"
+        tbd: "TBD"
+        summary_fallback: "Chart summary"
+        table:
+          dimension: "Category"
+          result: "Result"
+          extra: "Details"
+          audio: "Streaming"
+          sales: "Sales"
+          stage: "Music shows"
+        toggle:
+          expand_detail: "Detailed ranking"
+          collapse_detail: "Hide details"
+          expand_sales: "Show all sales scopes"
+          collapse_sales: "Hide all sales scopes"
+          expand_ichart: "Show iChart platforms"
+          collapse_ichart: "Hide iChart platforms"
+        ichart:
+          meta: "On chart %{days} days, peak #%{peak}"
+          drawer_title: "iChart platform details"
+          drawer_note: "Platform, chart, change and rank"
+        sales_drawer:
+          title: "All sales scopes"
+          note: "Retail sales, shipments and reporting periods"
+        timeline:
+          ichart: "Streaming peaked at %{label} (%{meta}, PAK %{pak}, AK %{ak})."
+          sales: "Physical sales %{sales}."
+          sales_stage: "Physical sales %{sales}; music shows %{stage} (%{shows})."
+          stage: "Music shows %{stage} (%{shows})."
+        preview_empty: "No chart data yet; it will update after publishing."
+      modal:
+        title: "Insert chart block"
+        detecting: "Detecting this topic…"
+        current_topic: "Current topic"
+        artists: "Artist:"
+        album: "Album:"
+        locked: "Locked"
+        no_artist: "No artist detected for this topic; search manually below."
+        mode_title: "Association mode"
+        dynamic: "Link dynamically to this topic"
+        dynamic_hint: "Insert [kpop-chart]; it follows the topic association."
+        fixed: "Bind to specific keys"
+        fixed_hint: "Insert artist / album attributes; use this for another artist or album."
+        search_title: "Choose another artist or album"
+        search_placeholder: "Search Korean, Chinese, English or romanization"
+        searching: "Searching…"
+        albums: "Albums"
+        artists_heading: "Artists"
+        selected: "Selected:"
+        style_title: "Layout"
+        style_table: "A · Three-row table"
+        style_list: "B · Main layout"
+        style_timeline: "C · Narrative timeline"
+        sections_title: "Sections"
+        sections:
+          ichart: "iChart overall"
+          sales: "Sales"
+          stage: "Music shows"
+        insert: "Insert chart block"
+        cancel: "Cancel"
+    discourse_workflows:
+      nodes:
+        "action:kpop_resolve_matches": "Resolve K-pop chart matches"
+      node_descriptions:
+        "action:kpop_resolve_matches": "Use a decision model to choose an album for unmatched chart rows."

@@ -21,9 +21,9 @@ module DiscourseKpopCharts
           {
             "key" => SOURCE_KEY,
             "kind" => "album",
-            "label" => "Circle Chart 专辑出货量",
+            "label" => "Circle Chart album shipments",
             "cadence" => "weekly",
-            "captured_at" => Time.zone.now.iso8601,
+            "captured_at" => Time.zone.now.beginning_of_week.iso8601,
             "rows" => rows,
           },
         ],
@@ -89,23 +89,20 @@ module DiscourseKpopCharts
 
     def post(url, form)
       uri = URI(url)
-      http = FinalDestination::HTTP.new(uri.host, uri.port)
-      http.use_ssl = uri.scheme == "https"
-      http.open_timeout = 10
-      http.read_timeout = 20
+      http = HttpClient.build(uri, read_timeout: 20)
 
       request = Net::HTTP::Post.new(uri)
       request["Accept"] = "application/json"
       request["Content-Type"] = "application/x-www-form-urlencoded"
       request["Referer"] = ALBUM_PAGE
-      request["User-Agent"] = "curl/8.5.0"
+      request["User-Agent"] = "DiscourseKpopCharts/1.0.0"
       request["X-Requested-With"] = "XMLHttpRequest"
       request.body = URI.encode_www_form(form)
 
       response = http.request(request)
       raise "Circle HTTP #{response.code}" unless response.is_a?(Net::HTTPSuccess)
 
-      JSON.parse(response.body.to_s)
+      JSON.parse(HttpClient.body(response))
     end
   end
 end

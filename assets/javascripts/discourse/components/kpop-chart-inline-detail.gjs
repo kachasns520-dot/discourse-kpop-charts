@@ -1,4 +1,5 @@
 import Component from "@glimmer/component";
+import { i18n } from "discourse-i18n";
 
 export default class KpopChartInlineDetail extends Component {
   get rows() {
@@ -7,6 +8,10 @@ export default class KpopChartInlineDetail extends Component {
 
   get platforms() {
     return this.args.platforms || [];
+  }
+
+  get loadingLabel() {
+    return i18n("kpop_charts.detail.loading");
   }
 
   changeLabel(value) {
@@ -27,15 +32,15 @@ export default class KpopChartInlineDetail extends Component {
 
   <template>
     {{#if @loading}}
-      <p class="kpop-chart-inline__notice">正在读取详细排行…</p>
+      <p class="kpop-chart-inline__notice">{{this.loadingLabel}}</p>
     {{else if this.rows.length}}
       <table class="kpop-chart-inline__detail-table">
         <thead>
           <tr>
-            <th>平台</th>
-            <th>榜单</th>
-            <th>涨跌</th>
-            <th>名次</th>
+            <th>{{i18n "kpop_charts.detail.platform"}}</th>
+            <th>{{i18n "kpop_charts.detail.chart"}}</th>
+            <th>{{i18n "kpop_charts.detail.change"}}</th>
+            <th>{{i18n "kpop_charts.detail.rank"}}</th>
           </tr>
         </thead>
         <tbody>

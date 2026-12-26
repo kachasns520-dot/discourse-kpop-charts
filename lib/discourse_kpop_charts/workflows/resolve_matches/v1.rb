@@ -29,7 +29,10 @@ if defined?(DiscourseWorkflows)
               color: "violet",
             },
             group: "discourse_actions",
-            available: -> { SiteSetting.kpop_charts_enabled && DecisionModel.exists? },
+            available: -> do
+              SiteSetting.kpop_charts_enabled && defined?(DecisionModel).present? &&
+                DecisionModel.respond_to?(:exists?) && DecisionModel.exists?
+            end,
             unavailable_reason_key: "discourse_workflows.node_unavailable.requires_decision_model",
             capabilities: {
               run_scope: "all_items",
@@ -39,6 +42,10 @@ if defined?(DiscourseWorkflows)
           )
 
           def execute(_exec_ctx)
+            if !defined?(DecisionModel) || !DecisionModel.respond_to?(:order)
+              raise_node_error!("Decision model is not available")
+            end
+
             model = DecisionModel.order(:id).first
             raise_node_error!("No DecisionModel configured") if model.nil?
 
@@ -99,12 +106,33 @@ if defined?(DiscourseWorkflows)
               feature_name: "kpop_chart_match",
             )
             answer = result.answers["match"]
-            return apply(snapshot, status: "review", confidence: 0, reason: "AI returned no answer", model: model.display_name) if answer.nil?
+            if answer.nil? || answer.refusal?
+              refusal_reason = "AI returned no answer"
+              if answer && answer.respond_to?(:reason) && answer.reason.presence
+                refusal_reason = answer.reason
+              end
+              return apply(
+                snapshot,
+                status: "review",
+                confidence: 0,
+                reason: refusal_reason,
+                model: model.display_name,
+              )
+            end
 
-            choice = answer.choice.to_s
-            confidence = answer.confidence.to_f
+            choice = answer.respond_to?(:choice) ? answer.choice.to_s : ""
+            confidence = answer.respond_to?(:confidence) ? answer.confidence.to_f : 0.0
             reason = answer.respond_to?(:reason) ? answer.reason.presence : nil
             reason ||= "AI matching"
+            if choice.blank?
+              return apply(
+                snapshot,
+                status: "review",
+                confidence: confidence,
+                reason: reason,
+                model: model.display_name,
+              )
+            end
 
             if choice == "no_match"
               return apply(snapshot, status: "rejected", confidence: confidence, reason: reason, model: model.display_name)

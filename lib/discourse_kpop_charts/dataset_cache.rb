@@ -21,7 +21,7 @@ module DiscourseKpopCharts
     end
 
     def build
-      sources = KpopChartSource.all.index_by(&:id)
+      sources = KpopChartSource.where(enabled: true).index_by(&:id)
       rows =
         KpopChartSnapshot
           .latest

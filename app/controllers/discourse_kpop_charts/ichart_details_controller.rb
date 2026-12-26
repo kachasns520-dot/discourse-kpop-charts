@@ -8,6 +8,7 @@ module DiscourseKpopCharts
     before_action :ensure_enabled
 
     def show
+      RateLimiter.new(nil, "kpop-charts-ichart-detail-#{request.ip}", 300, 1.minute).performed!
       song_id = params[:song_id].to_s
       raise Discourse::NotFound unless song_id.match?(/\A\d+\z/)
 

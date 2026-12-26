@@ -140,4 +140,52 @@ RSpec.describe DiscourseKpopCharts::Importer do
     expect(KpopChartSnapshot.where(source: KpopChartSource.find_by(key: "melon.top100")).count).to eq(2)
     expect(KpopChartSource.find_by(key: "melon.top100").row_count).to eq(2)
   end
+
+  it "does not flip latest when the source returns no valid rows" do
+    source =
+      KpopChartSource.create!(
+        key: "melon.top100",
+        kind: "track",
+        label: "Melon TOP100",
+        cadence: "hourly",
+      )
+    existing =
+      KpopChartSnapshot.create!(
+        source: source,
+        captured_at: 2.days.ago,
+        rank: 1,
+        title: "Existing",
+        artist_raw: "Artist",
+        latest: true,
+      )
+    invalid_payload = payload.deep_dup
+    invalid_payload["sources"][0]["rows"] = [
+      { "rank" => 0, "title" => "", "artist" => "", "album" => "" },
+    ]
+
+    summary = described_class.new.import(invalid_payload)
+
+    expect(summary[:errors]).to be_present
+    expect(existing.reload.latest).to eq(true)
+  end
+
+  it "rejects duplicate ranks without writing snapshots" do
+    duplicate_payload = payload.deep_dup
+    duplicate_payload["sources"][0]["rows"].each { |row| row["rank"] = 7 }
+
+    expect do
+      summary = described_class.new.import(duplicate_payload)
+      expect(summary[:errors]).to be_present
+    end.not_to change { KpopChartSnapshot.count }
+  end
+
+  it "drops unsafe source URLs" do
+    unsafe_payload = payload.deep_dup
+    unsafe_payload["sources"][0]["rows"][0]["url"] = "javascript:alert(1)"
+
+    described_class.new.import(unsafe_payload)
+
+    snapshot = KpopChartSnapshot.find_by(title: "체포하겠어")
+    expect(snapshot.source_url).to be_nil
+  end
 end

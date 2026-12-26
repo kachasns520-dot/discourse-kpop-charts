@@ -10,13 +10,8 @@ module DiscourseKpopCharts
     before_action :ensure_enabled
 
     def create
-      render json: {
-               "ichart" => IchartImporter.sync!,
-               "hanteo" => HanteoSync.sync!,
-               "hanteo_detail" => HanteoDetailSync.sync!,
-               "stage" => StageSync.sync!,
-               "circle" => CircleSync.sync!,
-             }
+      job = Jobs.enqueue(:kpop_charts_sync_all)
+      render json: { queued: true, job_id: job&.id }, status: :accepted
     end
 
     private

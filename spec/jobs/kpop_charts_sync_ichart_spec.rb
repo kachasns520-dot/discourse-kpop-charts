@@ -12,6 +12,6 @@ RSpec.describe Jobs::KpopChartsSyncIchart do
 
     described_class.new.execute({})
 
-    expect(DiscourseKpopCharts::SyncAlert).to have_received(:notify!).with("iChart down")
+    expect(DiscourseKpopCharts::SyncAlert).to have_received(:notify!).with("ichart.live: iChart down")
   end
 end

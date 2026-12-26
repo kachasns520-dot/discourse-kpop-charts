@@ -6,7 +6,7 @@ zh_CN:
       footer:
         title: "K-pop 榜单"
         album_charts: "专辑销量"
-        track_charts: "收录曲源"
+        track_charts: "收录曲音源"
         artist_other: "艺人其他在榜"
         empty_album: "本专辑暂未进榜"
         empty_artist: "该艺人暂无在榜曲目"
@@ -14,3 +14,111 @@ zh_CN:
         peak: "峰值"
         total: "共 %{count} 首"
         no_data: "暂无榜单数据"
+      cadence:
+        hourly: "每小时"
+        daily: "每日"
+        weekly: "每周"
+        monthly: "每月"
+        release: "发行"
+      sales_scopes:
+        realtime:
+          label: "Hanteo 实时销量"
+          note: "实际零售张数 · 实时周期"
+        daily:
+          label: "Hanteo 日榜销量"
+          note: "实际零售张数 · 单日周期"
+        weekly:
+          label: "Hanteo 周榜（实际零售）"
+          note: "实际零售张数 · 自然周周期"
+        monthly:
+          label: "Hanteo 月榜销量"
+          note: "实际零售张数 · 自然月周期"
+        hanteo_detail:
+          label: "Hanteo 首周销量"
+          note: "发行后 7 日累计 · 非周榜"
+        circle:
+          label: "Circle Chart 专辑出货量"
+          note: "出货量 · 非零售销量"
+      stage:
+        result:
+          win: "1 位"
+          candidate: "1 位候补"
+          appearance: "打歌舞台"
+        shows_count: "%{value} 场"
+        wins_count: "%{value} 个一位"
+        summary: "%{value} 场舞台，%{wins} 个一位"
+        watch: "看舞台"
+      detail:
+        loading: "正在读取详细排行…"
+        platform: "平台"
+        chart: "榜单"
+        change: "涨跌"
+        rank: "名次"
+      units:
+        sales: "%{value} 张"
+      inline:
+        loading: "正在读取榜单…"
+        tbd: "待补"
+        summary_fallback: "成绩速览"
+        table:
+          dimension: "维度"
+          result: "成绩"
+          extra: "补充"
+          audio: "音源"
+          sales: "销量"
+          stage: "打歌"
+        toggle:
+          expand_detail: "详细排行"
+          collapse_detail: "收起详细"
+          expand_sales: "展开全部销量口径"
+          collapse_sales: "收起全部销量口径"
+          expand_ichart: "展开 iChart 平台明细"
+          collapse_ichart: "收起 iChart 平台明细"
+        ichart:
+          meta: "在榜 %{days} 天，峰值 #%{peak}"
+          drawer_title: "iChart 平台明细"
+          drawer_note: "仅含平台、榜单、涨跌、名次"
+        sales_drawer:
+          title: "全部销量口径"
+          note: "区分零售销量 / 出货量 / 各统计周期"
+        timeline:
+          ichart: "具体来看，音源端最高冲上 %{label}（%{meta}，PAK %{pak}，AK %{ak}）。"
+          sales: "实体销量 %{sales}。"
+          sales_stage: "实体销量 %{sales}；打歌端累计 %{stage}（%{shows}）。"
+          stage: "打歌端累计 %{stage}（%{shows}）。"
+        preview_empty: "这里暂时没有榜单数据，发布后会自动更新。"
+      modal:
+        title: "插入成绩块"
+        detecting: "正在识别当前帖…"
+        current_topic: "当前帖"
+        artists: "艺人："
+        album: "专辑："
+        locked: "已锁定"
+        no_artist: "没识别到当前帖的艺人，请在下面手动搜索。"
+        mode_title: "关联方式"
+        dynamic: "随当前帖动态关联"
+        dynamic_hint: "插入 [kpop-chart]；帖子关联变了，块也跟着变。"
+        fixed: "固定写入指定 key"
+        fixed_hint: "插入 artist / album 参数；引用别的艺人或专辑时用这个。"
+        search_title: "换一个艺人或专辑"
+        search_placeholder: "搜韩文、中文、英文或罗马音"
+        searching: "搜索中…"
+        albums: "专辑"
+        artists_heading: "艺人"
+        selected: "已选："
+        style_title: "版式"
+        style_table: "A · 三行小表"
+        style_list: "B · 主方案"
+        style_timeline: "C · 叙事时间线"
+        sections_title: "显示哪几块"
+        sections:
+          ichart: "iChart 综合"
+          sales: "销量"
+          stage: "打歌舞台"
+        insert: "插入成绩块"
+        cancel: "取消"
+    discourse_workflows:
+      nodes:
+        "action:kpop_resolve_matches": "解析 K-pop 榜单匹配"
+      node_descriptions:
+        "action:kpop_resolve_matches": "用决策模型为待匹配的榜单行选择专辑。"

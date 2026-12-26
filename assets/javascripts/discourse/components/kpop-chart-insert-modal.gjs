@@ -6,8 +6,16 @@ import { action } from "@ember/object";
 import { service } from "@ember/service";
 import { ajax } from "discourse/lib/ajax";
 import DModal from "discourse/ui-kit/d-modal";
+import { i18n } from "discourse-i18n";
 import { fetchDraftMatch } from "../lib/kpop-chart-preview-cache.js";
 
+function escapeAttribute(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
 
 export default class KpopChartInsertModal extends Component {
   @service composer;
@@ -39,13 +47,24 @@ export default class KpopChartInsertModal extends Component {
     }
   }
 
-
-  get isDynamicMode() {
-    return this.mode === "dynamic";
+  get modalTitle() {
+    return i18n("kpop_charts.modal.title");
   }
 
-  get isFixedMode() {
-    return this.mode === "fixed";
+  get detectedArtists() {
+    return this.match?.artists || [];
+  }
+
+  get detectedAlbum() {
+    return this.match?.album;
+  }
+
+  get isLocked() {
+    return Boolean(this.match?.locked);
+  }
+
+  get canInsert() {
+    return Boolean(this.selectedArtistKey || this.selectedAlbum);
   }
 
   get cannotInsert() {
@@ -76,25 +95,6 @@ export default class KpopChartInsertModal extends Component {
     );
   }
 
-  get detectedArtists() {
-    return this.match?.artists || [];
-  }
-
-  get detectedAlbum() {
-    return this.match?.album;
-  }
-
-  get isLocked() {
-    return Boolean(this.match?.locked);
-  }
-
-  get canInsert() {
-    if (this.mode === "dynamic") {
-      return Boolean(this.detectedArtists.length || this.detectedAlbum);
-    }
-    return Boolean(this.selectedArtistKey || this.selectedAlbum);
-  }
-
   get selectedLabel() {
     if (this.selectedAlbum) {
       return `${this.selectedAlbum.title} · ${this.selectedAlbum.artist_name}`;
@@ -111,6 +111,14 @@ export default class KpopChartInsertModal extends Component {
 
   get fixedAlbumKey() {
     return this.selectedAlbum?.key || null;
+  }
+
+  get isDynamicMode() {
+    return this.mode === "dynamic";
+  }
+
+  get isFixedMode() {
+    return this.mode === "fixed";
   }
 
   get isTableStyle() {
@@ -136,7 +144,6 @@ export default class KpopChartInsertModal extends Component {
   get hasStageSection() {
     return this.sections.includes("stage");
   }
-
 
   async loadMatch() {
     try {
@@ -232,16 +239,16 @@ export default class KpopChartInsertModal extends Component {
     }
 
     const attrs = [
-      `style="${this.style}"`,
-      `sections="${this.sections.join(",")}"`,
+      `style="${escapeAttribute(this.style)}"`,
+      `sections="${escapeAttribute(this.sections.join(","))}"`,
     ];
 
     if (this.mode === "fixed") {
       if (this.fixedArtistKey) {
-        attrs.push(`artist="${this.fixedArtistKey}"`);
+        attrs.push(`artist="${escapeAttribute(this.fixedArtistKey)}"`);
       }
       if (this.fixedAlbumKey) {
-        attrs.push(`album="${this.fixedAlbumKey}"`);
+        attrs.push(`album="${escapeAttribute(this.fixedAlbumKey)}"`);
       }
     }
 
@@ -253,34 +260,33 @@ export default class KpopChartInsertModal extends Component {
     <DModal
       class="kpop-chart-insert"
       @closeModal={{@closeModal}}
-      @hideFooter={{true}}
-      @title="插入成绩块"
+      @title={{this.modalTitle}}
     >
       <:body>
         <div class="kpop-chart-insert__body">
           {{#if this.loading}}
-            <p class="kpop-chart-insert__hint">正在识别当前帖…</p>
+            <p class="kpop-chart-insert__hint">{{i18n "kpop_charts.modal.detecting"}}</p>
           {{else}}
             <section class="kpop-chart-insert__section">
-              <h3>当前帖</h3>
+              <h3>{{i18n "kpop_charts.modal.current_topic"}}</h3>
               {{#if this.detectedArtists.length}}
                 <p class="kpop-chart-insert__detected">
-                  <strong>艺人：</strong>
+                  <strong>{{i18n "kpop_charts.modal.artists"}}</strong>
                   {{#each this.detectedArtists as |artist|}}
                     <span class="kpop-chart-insert__chip">{{artist.name}}</span>
                   {{/each}}
                   {{#if this.isLocked}}
-                    <span class="kpop-chart-insert__lock">已锁定</span>
+                    <span class="kpop-chart-insert__lock">{{i18n "kpop_charts.modal.locked"}}</span>
                   {{/if}}
                 </p>
               {{else}}
                 <p class="kpop-chart-insert__hint">
-                  没识别到当前帖的艺人，请在下面手动搜索。
+                  {{i18n "kpop_charts.modal.no_artist"}}
                 </p>
               {{/if}}
               {{#if this.detectedAlbum}}
                 <p class="kpop-chart-insert__detected">
-                  <strong>专辑：</strong>{{this.detectedAlbum.title}}
+                  <strong>{{i18n "kpop_charts.modal.album"}}</strong>{{this.detectedAlbum.title}}
                   <span class="kpop-chart-insert__muted">
                     {{this.detectedAlbum.artist_name}}
                   </span>
@@ -289,7 +295,7 @@ export default class KpopChartInsertModal extends Component {
             </section>
 
             <section class="kpop-chart-insert__section">
-              <h3>关联方式</h3>
+              <h3>{{i18n "kpop_charts.modal.mode_title"}}</h3>
               <label class="kpop-chart-insert__radio">
                 <input
                   checked={{this.isDynamicMode}}
@@ -298,8 +304,8 @@ export default class KpopChartInsertModal extends Component {
                   {{on "click" (fn this.setMode "dynamic")}}
                 />
                 <span>
-                  <strong>随当前帖动态关联</strong>
-                  <small>插入 [kpop-chart]；帖子关联变了，块也跟着变。</small>
+                  <strong>{{i18n "kpop_charts.modal.dynamic"}}</strong>
+                  <small>{{i18n "kpop_charts.modal.dynamic_hint"}}</small>
                 </span>
               </label>
               <label class="kpop-chart-insert__radio">
@@ -310,27 +316,27 @@ export default class KpopChartInsertModal extends Component {
                   {{on "click" (fn this.setMode "fixed")}}
                 />
                 <span>
-                  <strong>固定写入指定 key</strong>
-                  <small>插入 artist / album 参数；引用别的艺人或专辑时用这个。</small>
+                  <strong>{{i18n "kpop_charts.modal.fixed"}}</strong>
+                  <small>{{i18n "kpop_charts.modal.fixed_hint"}}</small>
                 </span>
               </label>
             </section>
 
             <section class="kpop-chart-insert__section">
-              <h3>换一个艺人或专辑</h3>
+              <h3>{{i18n "kpop_charts.modal.search_title"}}</h3>
               <input
                 class="kpop-chart-insert__search"
-                placeholder="搜韩文、中文、英文或罗马音"
+                placeholder={{i18n "kpop_charts.modal.search_placeholder"}}
                 type="search"
                 value={{this.searchQuery}}
                 {{on "input" this.onSearchInput}}
               />
               {{#if this.searching}}
-                <p class="kpop-chart-insert__hint">搜索中…</p>
+                <p class="kpop-chart-insert__hint">{{i18n "kpop_charts.modal.searching"}}</p>
               {{/if}}
               {{#if this.searchResults.albums.length}}
                 <div class="kpop-chart-insert__results">
-                  <h4>专辑</h4>
+                  <h4>{{i18n "kpop_charts.modal.albums"}}</h4>
                   {{#each this.searchResults.albums as |album|}}
                     <button
                       class="kpop-chart-insert__result"
@@ -345,7 +351,7 @@ export default class KpopChartInsertModal extends Component {
               {{/if}}
               {{#if this.searchResults.artists.length}}
                 <div class="kpop-chart-insert__results">
-                  <h4>艺人</h4>
+                  <h4>{{i18n "kpop_charts.modal.artists_heading"}}</h4>
                   {{#each this.searchResults.artists as |artist|}}
                     <button
                       class="kpop-chart-insert__result"
@@ -360,67 +366,65 @@ export default class KpopChartInsertModal extends Component {
               {{/if}}
               {{#if this.selectedLabel}}
                 <p class="kpop-chart-insert__selected">
-                  已选：<strong>{{this.selectedLabel}}</strong>
+                  {{i18n "kpop_charts.modal.selected"}}<strong>{{this.selectedLabel}}</strong>
                 </p>
               {{/if}}
             </section>
 
             <section class="kpop-chart-insert__section">
-              <h3>版式</h3>
+              <h3>{{i18n "kpop_charts.modal.style_title"}}</h3>
               <div class="kpop-chart-insert__styles">
                 <label class="kpop-chart-insert__style">
                   <input checked={{this.isTableStyle}} name="kpop-chart-style" type="radio" value="table" {{on "click" (fn this.setStyle "table")}} />
-                  A · 三行小表
+                  {{i18n "kpop_charts.modal.style_table"}}
                 </label>
                 <label class="kpop-chart-insert__style">
                   <input checked={{this.isListStyle}} name="kpop-chart-style" type="radio" value="list" {{on "click" (fn this.setStyle "list")}} />
-                  B · 主方案
+                  {{i18n "kpop_charts.modal.style_list"}}
                 </label>
                 <label class="kpop-chart-insert__style">
                   <input checked={{this.isTimelineStyle}} name="kpop-chart-style" type="radio" value="timeline" {{on "click" (fn this.setStyle "timeline")}} />
-                  C · 叙事时间线
+                  {{i18n "kpop_charts.modal.style_timeline"}}
                 </label>
               </div>
             </section>
 
             <section class="kpop-chart-insert__section">
-              <h3>显示哪几块</h3>
+              <h3>{{i18n "kpop_charts.modal.sections_title"}}</h3>
               <div class="kpop-chart-insert__sections">
                 <label class="kpop-chart-insert__section-toggle">
                   <input checked={{this.hasIchartSection}} type="checkbox" value="ichart" {{on "click" (fn this.toggleSection "ichart")}} />
-                  iChart 综合
+                  {{i18n "kpop_charts.modal.sections.ichart"}}
                 </label>
                 <label class="kpop-chart-insert__section-toggle">
                   <input checked={{this.hasSalesSection}} type="checkbox" value="sales" {{on "click" (fn this.toggleSection "sales")}} />
-                  销量
+                  {{i18n "kpop_charts.modal.sections.sales"}}
                 </label>
                 <label class="kpop-chart-insert__section-toggle">
                   <input checked={{this.hasStageSection}} type="checkbox" value="stage" {{on "click" (fn this.toggleSection "stage")}} />
-                  打歌舞台
+                  {{i18n "kpop_charts.modal.sections.stage"}}
                 </label>
               </div>
             </section>
 
-            <div class="kpop-chart-insert__footer">
-              <button
-                class="btn btn-primary"
-                disabled={{this.cannotInsert}}
-                type="button"
-                {{on "click" this.insert}}
-              >
-                插入成绩块
-              </button>
-              <button class="btn btn-default" type="button" {{on "click" @closeModal}}>
-                取消
-              </button>
-            </div>
           {{/if}}
         </div>
       </:body>
+      <:footer>
+        <div class="kpop-chart-insert__footer">
+          <button
+            class="btn btn-primary"
+            disabled={{this.cannotInsert}}
+            type="button"
+            {{on "click" this.insert}}
+          >
+            {{i18n "kpop_charts.modal.insert"}}
+          </button>
+          <button class="btn btn-default" type="button" {{on "click" @closeModal}}>
+            {{i18n "kpop_charts.modal.cancel"}}
+          </button>
+        </div>
+      </:footer>
     </DModal>
   </template>
 }
-
-
-
-

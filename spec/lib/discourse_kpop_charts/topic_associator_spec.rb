@@ -85,4 +85,70 @@ RSpec.describe DiscourseKpopCharts::TopicAssociator do
     expect(KpopTopicEntity.where(topic_id: topic.id).count).to eq(2)
     expect(KpopAlbum.where(key: "illit--break-even--2026").count).to eq(1)
   end
+
+  it "skips auto-association when two artists share the same alias" do
+    other =
+      KpopArtist.create!(
+        key: "illit-two",
+        display_name: "ILLIT TWO",
+        tag_name: "illit-two",
+        kind: "group",
+      )
+    KpopArtistAlias.create!(
+      artist: other,
+      alias_text: "ILLIT",
+      normalized: "illit",
+      match_policy: "token",
+      min_length: 3,
+    )
+
+    ambiguous_topic =
+      PostCreator.new(
+        user,
+        title: "ILLIT《BREAK EVEN》 2026.10.26 迷你专辑",
+        raw: raw,
+        category: category.id,
+        tags: [],
+      ).create.topic
+
+    expect(KpopTopicEntity.where(topic_id: ambiguous_topic.id)).to be_empty
+    expect(KpopAlbum.where(key: "illit--break-even--2026")).to be_empty
+  end
+
+  it "skips auto-association when multiple albums match the topic album title" do
+    album_one =
+      KpopAlbum.create!(
+        key: "illit--shared-one--2026",
+        artist_key: "illit",
+        title: "SHARED ONE",
+        normalized_title: "shared one",
+        album_type: "mini",
+      )
+    album_two =
+      KpopAlbum.create!(
+        key: "illit--shared-two--2026",
+        artist_key: "illit",
+        title: "SHARED TWO",
+        normalized_title: "shared two",
+        album_type: "mini",
+      )
+    [album_one, album_two].each do |record|
+      KpopAlbumAlias.create!(
+        album: record,
+        alias_text: "Shared Album",
+        normalized: "shared album",
+      )
+    end
+
+    ambiguous_topic =
+      PostCreator.new(
+        user,
+        title: "ILLIT《Shared Album》 2026.10.26 迷你专辑",
+        raw: "**艺人**：ILLIT\n\n**专辑**：Shared Album",
+        category: category.id,
+        tags: [],
+      ).create.topic
+
+    expect(KpopTopicEntity.where(topic_id: ambiguous_topic.id)).to be_empty
+  end
 end

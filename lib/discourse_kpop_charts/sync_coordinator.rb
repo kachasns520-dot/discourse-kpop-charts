@@ -15,15 +15,17 @@ module DiscourseKpopCharts
       "circle.album.album_cnt" => :sync_circle,
     }.freeze
 
-    def self.run_due!
-      new.run_due!
+    def self.run_due!(only: nil, force: false)
+      new.run_due!(only: only, force: force)
     end
 
-    def run_due!
+    def run_due!(only: nil, force: false)
       results = {}
+      selected = only.present? ? Array(only).map(&:to_s) : nil
 
       SOURCE_RUNNERS.each do |source_key, runner|
-        next unless source_due?(source_key)
+        next if selected && !selected.include?(source_key)
+        next unless source_due?(source_key, force: force)
 
         lock_token = acquire_lock(source_key)
         next if lock_token.nil?
@@ -71,22 +73,22 @@ module DiscourseKpopCharts
     end
 
     def sync_hanteo_detail
-      HanteoDetailSync.sync!
+      HanteoDetailSync.sync!(limit: 25)
     end
 
     def sync_stage
-      StageSync.sync!
+      StageSync.sync!(limit: 25)
     end
 
     def sync_circle
       CircleSync.sync!
     end
 
-    def source_due?(source_key)
-      return false if backoff_active?(source_key)
-
+    def source_due?(source_key, force: false)
       source = KpopChartSource.find_by(key: source_key)
-      return true if source&.last_success_at.blank?
+      return false if source && source.enabled == false
+      return false if !force && backoff_active?(source_key)
+      return true if force || source&.last_success_at.blank?
 
       source.last_success_at <= interval_for(source_key).ago
     end
@@ -130,7 +132,7 @@ module DiscourseKpopCharts
     def acquire_lock(source_key)
       token = SecureRandom.hex(12)
       key = lock_key(source_key)
-      acquired = Discourse.redis.set(key, token, nx: true, ex: 15.minutes.to_i)
+      acquired = Discourse.redis.set(key, token, nx: true, ex: 30.minutes.to_i)
       acquired ? token : nil
     end
 

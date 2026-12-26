@@ -4,6 +4,7 @@
   color: var(--primary);
   font-size: inherit;
   line-height: inherit;
+  overflow-wrap: anywhere;
 }
 
 .kpop-chart-inline__table {
@@ -425,7 +426,9 @@
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  min-width: 0;
   padding: 0.25rem 0;
+  overflow-wrap: anywhere;
 }
 
 .kpop-chart-insert__section h3 {
@@ -527,6 +530,7 @@
 
 .kpop-chart-insert__footer {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
   margin-top: 0.5rem;
 }
@@ -650,6 +654,10 @@
   .kpop-chart-inline__detail-table td:nth-child(4) {
     grid-column: 2 / 3;
     text-align: right;
+  }
+
+  .kpop-chart-insert__footer .btn {
+    flex: 1 1 8rem;
   }
 
 }

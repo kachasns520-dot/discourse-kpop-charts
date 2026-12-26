@@ -7,8 +7,9 @@ module DiscourseKpopCharts
     before_action :ensure_enabled
 
     def show
+      RateLimiter.new(nil, "kpop-charts-topic-#{request.ip}", 600, 1.minute).performed!
       topic = Topic.find_by(id: params[:topic_id])
-      raise Discourse::NotFound if topic.nil?
+      raise Discourse::NotFound if topic.nil? || !Guardian.new(current_user).can_see?(topic)
 
       render json: PayloadBuilder.new(topic).build
     end

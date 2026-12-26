@@ -80,6 +80,29 @@ RSpec.describe "Kpop chart preview", type: :request do
     expect(body["albums"]).to eq([])
   end
 
+  it "keeps search queries constant when many artists have aliases" do
+    12.times do |index|
+      artist =
+        KpopArtist.create!(
+          key: "search-artist-#{index}",
+          display_name: "Search Artist #{index}",
+          tag_name: "search-artist-#{index}",
+          kind: "group",
+        )
+      3.times do |alias_index|
+        KpopArtistAlias.create!(
+          artist: artist,
+          alias_text: "Search Artist #{index} #{alias_index}",
+          normalized: "search artist #{index} #{alias_index}",
+        )
+      end
+    end
+
+    queries = track_sql_queries { get "/kpop-charts/search.json", params: { q: "Search Artist" } }
+
+    expect(queries.size).to be <= 30
+  end
+
   it "requires login", :signed_out do
     post "/kpop-charts/preview.json", params: { title: "ILLIT", raw: "" }
 

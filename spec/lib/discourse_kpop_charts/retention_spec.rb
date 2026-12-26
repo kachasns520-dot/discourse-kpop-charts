@@ -43,4 +43,16 @@ RSpec.describe DiscourseKpopCharts::Retention do
     expect(KpopChartSnapshot.exists?(old_snapshot.id)).to eq(false)
     expect(KpopChartSnapshot.exists?(latest_snapshot.id)).to eq(true)
   end
+
+  it "preserves old snapshots referenced by a match decision" do
+    KpopMatchDecision.create!(
+      source_key: source.key,
+      identity_key: "decision-for-old-snapshot",
+      status: "accepted",
+      snapshot_id: old_snapshot.id,
+    )
+
+    expect { described_class.prune! }.not_to change { KpopChartSnapshot.count }
+    expect(KpopChartSnapshot.exists?(old_snapshot.id)).to eq(true)
+  end
 end

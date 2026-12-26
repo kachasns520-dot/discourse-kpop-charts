@@ -2,10 +2,8 @@
 
 module DiscourseKpopCharts
   class TopicAssociator
-    ALBUM_CATEGORY_ID = 15
-
     def self.backfill_album_topics!
-      category = Category.find_by(id: ALBUM_CATEGORY_ID)
+      category = Category.find_by(id: SiteSetting.kpop_charts_match_category_id.to_i)
       return 0 if category.nil?
 
       count = 0
@@ -30,17 +28,36 @@ module DiscourseKpopCharts
 
       matcher = TopicMatcher.new(title: @topic.title, raw: @topic.first_post.raw, tags: @topic.tags)
       artist_keys, artist_confidence, artist_source = matcher.artist_match
+      artist_keys = Array(artist_keys).map(&:to_s).reject(&:blank?).uniq
       return if artist_keys.empty?
 
+      if artist_keys.size > 1
+        Rails.logger.warn(
+          "[kpop-charts] topic #{@topic.id} ambiguous artist match #{artist_keys.inspect}; skipped",
+        )
+        return nil
+      end
+
+      artist_key = artist_keys.first
       album_title, album_date, album_type_hint = matcher.album_data
       album = nil
       if album_title.present?
-        album = AlbumMatcher.new.find_or_create_from_topic!(
-          artist_key: artist_keys.first,
-          title: album_title,
-          release_date: album_date,
-          album_type: album_type_hint,
-        )
+        album_matcher = AlbumMatcher.new
+        album_candidates = album_matcher.match_all(artist_key, album_title)
+        if album_candidates.size > 1
+          Rails.logger.warn(
+            "[kpop-charts] topic #{@topic.id} ambiguous album match #{album_candidates.map(&:key).inspect}; skipped",
+          )
+          return nil
+        end
+        album =
+          album_candidates.first ||
+            album_matcher.find_or_create_from_topic!(
+              artist_key: artist_key,
+              title: album_title,
+              release_date: album_date,
+              album_type: album_type_hint,
+            )
       end
 
       confidence = [artist_confidence, album.present? ? 0.95 : artist_confidence].max

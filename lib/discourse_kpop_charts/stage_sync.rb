@@ -4,6 +4,8 @@ module DiscourseKpopCharts
   class StageSync
     SOURCE_KEY = "youtube.stage"
     SEARCH_URL = "https://www.youtube.com/results"
+    CURSOR_KEY = "kpop-charts:cursor:stage"
+    MAX_RUN_SECONDS = 300
 
     SHOW_PATTERNS = {
       "Music Bank" => /music\s*bank|뮤직뱅크/i,
@@ -25,20 +27,22 @@ module DiscourseKpopCharts
       source = KpopChartSource.find_or_initialize_by(key: SOURCE_KEY)
       source.assign_attributes(
         kind: "stage",
-        label: "YouTube 打歌舞台",
+        label: "YouTube music shows",
         cadence: "daily",
         enabled: true,
       )
       source.save!
 
-      albums = KpopAlbum.where("release_date >= ?", 90.days.ago.to_date)
-        .where.not(title: [nil, ""])
-        .order(release_date: :desc)
-      albums = albums.limit(limit.to_i) if limit.present?
-
+      albums = next_batch(limit)
+      deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + MAX_RUN_SECONDS
       rows = 0
       errors = []
-      albums.find_each do |album|
+      albums.each do |album|
+        if Process.clock_gettime(Process::CLOCK_MONOTONIC) >= deadline
+          errors << { album: nil, error: "time budget exceeded" }
+          break
+        end
+
         rows += sync_album(album)
       rescue => e
         errors << { album: album.key, error: e.message }
@@ -46,7 +50,7 @@ module DiscourseKpopCharts
 
       source.update!(
         last_captured_at: Time.zone.now,
-        last_success_at: Time.zone.now,
+        last_success_at: errors.empty? ? Time.zone.now : source.last_success_at,
         last_error: errors.presence&.to_json,
         row_count: rows,
       )
@@ -54,6 +58,32 @@ module DiscourseKpopCharts
     end
 
     private
+
+    def next_batch(limit)
+      scope =
+        KpopAlbum
+          .where("release_date >= ?", 90.days.ago.to_date)
+          .where.not(title: [nil, ""])
+          .order(:id)
+      return scope.find_each if limit.blank?
+
+      size = limit.to_i
+      return scope.find_each if size <= 0
+
+      total = scope.count
+      return [] if total.zero?
+
+      offset = Discourse.redis.get(CURSOR_KEY).to_i % total
+      batch = scope.offset(offset).limit(size).to_a
+      if batch.empty? && offset.positive?
+        offset = 0
+        batch = scope.limit(size).to_a
+      end
+      next_offset = offset + batch.size
+      next_offset = 0 if next_offset >= total
+      Discourse.redis.set(CURSOR_KEY, next_offset, ex: 1.week.to_i)
+      batch
+    end
 
     def sync_album(album)
       artist = KpopArtist.find_by(key: album.artist_key)
@@ -67,6 +97,9 @@ module DiscourseKpopCharts
       rows = 0
 
       videos.each do |video|
+        video_id = video["videoId"].to_s
+        next unless video_id.match?(/\A[\w-]{11}\z/)
+
         title = video_title(video)
         next if title.blank?
         next unless title.match?(STAGE_PATTERN)
@@ -74,23 +107,23 @@ module DiscourseKpopCharts
         show_name = SHOW_PATTERNS.find { |_name, pattern| title.match?(pattern) }&.first
         next if show_name.blank?
 
-        performed_on = date_from_title(title) || date_from_video(video["videoId"])
+        performed_on = date_from_title(title) || date_from_video(video_id)
         next if performed_on.blank?
-        next if performed_on < album.release_date - 30.days || performed_on > Date.current + 1.day
+        next if album.release_date.present? && performed_on < album.release_date - 30.days
+        next if performed_on > Date.current + 1.day
 
         result = title.match?(WIN_PATTERN) && !title.match?(/후보|candidate|nominee/i) ? "win" : "appearance"
-        note = result == "win" ? "1位" : "打歌舞台"
+        note = result == "win" ? "1st" : "Music show"
         record = KpopStageRecord.find_or_initialize_by(
           artist_key: album.artist_key,
           album_key: album.key,
           show_name: show_name,
           performed_on: performed_on,
         )
-        record.source_url ||= "https://www.youtube.com/watch?v=#{video["videoId"]}"
         record.assign_attributes(
           result: result,
           note: note,
-          source_url: "https://www.youtube.com/watch?v=#{video["videoId"]}",
+          source_url: "https://www.youtube.com/watch?v=#{video_id}",
         )
         record.save!
         rows += 1
@@ -142,7 +175,7 @@ module DiscourseKpopCharts
     end
 
     def date_from_video(video_id)
-      return if video_id.blank?
+      return if video_id.blank? || !video_id.match?(/\A[\w-]{11}\z/)
 
       html = fetch(URI("https://www.youtube.com/watch?v=#{video_id}"))
       value = html[/"uploadDate":"(\d{4}-\d{2}-\d{2})/, 1] ||
@@ -154,16 +187,13 @@ module DiscourseKpopCharts
     end
 
     def fetch(uri)
-      http = FinalDestination::HTTP.new(uri.host, uri.port)
-      http.use_ssl = uri.scheme == "https"
-      http.open_timeout = 10
-      http.read_timeout = 25
+      http = HttpClient.build(uri, read_timeout: 25)
       request = Net::HTTP::Get.new(uri)
       request["User-Agent"] = "Mozilla/5.0"
       response = http.request(request)
       raise "YouTube HTTP #{response.code}" unless response.is_a?(Net::HTTPSuccess)
 
-      response.body.to_s.force_encoding(Encoding::UTF_8)
+      HttpClient.body(response)
     end
   end
 end

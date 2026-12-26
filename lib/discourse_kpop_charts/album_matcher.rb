@@ -3,25 +3,35 @@
 module DiscourseKpopCharts
   class AlbumMatcher
     def match(artist_key, raw_album)
-      return nil if artist_key.blank? || raw_album.blank?
+      candidates = match_all(artist_key, raw_album)
+      candidates.one? ? candidates.first : nil
+    end
+
+    def match_all(artist_key, raw_album)
+      return [] if artist_key.blank? || raw_album.blank?
 
       normalized = Normalizer.album_title(raw_album)
-      return nil if normalized.blank?
+      return [] if normalized.blank?
 
-      album =
-        KpopAlbum.where(artist_key: artist_key, normalized_title: normalized).first
-      return album if album
+      exact =
+        KpopAlbum
+          .where(artist_key: artist_key, normalized_title: normalized)
+          .order(:id)
+          .to_a
+      return exact if exact.any?
 
-      album =
+      aliased =
         KpopAlbumAlias
           .joins(:album)
           .where(kpop_albums: { artist_key: artist_key })
           .where(normalized: normalized)
-          .first
-          &.album
-      return album if album
+          .order("kpop_albums.id")
+          .map(&:album)
+          .compact
+          .uniq
+      return aliased if aliased.any?
 
-      prefix_match(artist_key, normalized)
+      prefix_matches(artist_key, normalized)
     end
 
     def match_by_track(artist_key, raw_title)
@@ -45,8 +55,9 @@ module DiscourseKpopCharts
     def find_or_create_from_topic!(artist_key:, title:, release_date: nil, album_type: "unknown")
       return nil if artist_key.blank? || title.blank?
 
-      existing = match(artist_key, title)
-      return existing if existing
+      existing = match_all(artist_key, title)
+      return existing.first if existing.one?
+      return nil if existing.size > 1
 
       normalized = Normalizer.album_title(title)
       return nil if normalized.blank?
@@ -82,14 +93,14 @@ module DiscourseKpopCharts
 
     private
 
-    def prefix_match(artist_key, normalized)
-      return nil if normalized.length < 5
+    def prefix_matches(artist_key, normalized)
+      return [] if normalized.length < 5
 
       KpopAlbum
         .where(artist_key: artist_key)
         .where("? LIKE normalized_title || ' %'", normalized)
-        .order(Arel.sql("LENGTH(normalized_title) DESC"))
-        .first
+        .order(Arel.sql("LENGTH(normalized_title) DESC"), :id)
+        .to_a
     end
   end
 end

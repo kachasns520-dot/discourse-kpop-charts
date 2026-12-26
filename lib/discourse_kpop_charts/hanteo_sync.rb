@@ -8,22 +8,22 @@ module DiscourseKpopCharts
     TERMS = {
       "real" => {
         source_key: "hanteo.real.album",
-        label: "Hanteo 实时专辑榜",
+        label: "Hanteo real-time album chart",
         cadence: "hourly",
       },
       "daily" => {
         source_key: "hanteo.daily.album",
-        label: "Hanteo 日间专辑榜",
+        label: "Hanteo daily album chart",
         cadence: "daily",
       },
       "weekly" => {
         source_key: "hanteo.weekly.album",
-        label: "Hanteo 周间专辑榜",
+        label: "Hanteo weekly album chart",
         cadence: "weekly",
       },
       "monthly" => {
         source_key: "hanteo.monthly.album",
-        label: "Hanteo 月间专辑榜",
+        label: "Hanteo monthly album chart",
         cadence: "monthly",
       },
     }.freeze
@@ -76,7 +76,7 @@ module DiscourseKpopCharts
           "kind" => "album",
           "label" => meta[:label],
           "cadence" => meta[:cadence],
-          "captured_at" => Time.zone.now.iso8601,
+          "captured_at" => period_start(meta[:cadence]).iso8601,
           "rows" => rows,
         }
       end
@@ -104,20 +104,33 @@ module DiscourseKpopCharts
 
     def fetch(url)
       uri = URI(url)
-      http = FinalDestination::HTTP.new(uri.host, uri.port)
-      http.use_ssl = uri.scheme == "https"
-      http.open_timeout = 10
-      http.read_timeout = 20
+      http = HttpClient.build(uri, read_timeout: 20)
 
       request = Net::HTTP::Get.new(uri)
       request["Accept"] = "application/json,text/html"
       request["Referer"] = "https://hanteochart.com/"
-      request["User-Agent"] = "curl/8.5.0"
+      request["User-Agent"] = "DiscourseKpopCharts/1.0.0"
 
       response = http.request(request)
       raise "Hanteo HTTP #{response.code}" unless response.is_a?(Net::HTTPSuccess)
 
-      response.body.to_s.force_encoding(Encoding::UTF_8)
+      HttpClient.body(response)
+    end
+
+    def period_start(cadence)
+      now = Time.zone.now
+      case cadence
+      when "hourly"
+        now.beginning_of_hour
+      when "daily"
+        now.beginning_of_day
+      when "weekly"
+        now.beginning_of_week
+      when "monthly"
+        now.beginning_of_month
+      else
+        now.beginning_of_day
+      end
     end
 
     def parse_rows(html)

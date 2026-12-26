@@ -8,10 +8,15 @@ module DiscourseKpopCharts
     before_action :ensure_enabled
 
     def show
+      RateLimiter.new(nil, "kpop-charts-embed-#{request.ip}", 600, 1.minute).performed!
       artist_keys = params[:artist].to_s.split(",").map(&:strip).reject(&:blank?).first(5)
       album_key = params[:album].to_s.strip.presence
 
-      topic = params[:topic_id].present? ? Topic.find_by(id: params[:topic_id].to_i) : nil
+      topic = nil
+      if params[:topic_id].present?
+        topic = Topic.find_by(id: params[:topic_id].to_i)
+        raise Discourse::NotFound if topic.nil? || !Guardian.new(current_user).can_see?(topic)
+      end
       if topic.present? && artist_keys.empty? && album_key.blank?
         entities = KpopTopicEntity.where(topic_id: topic.id).to_a
         artist_keys = entities.select { |entity| entity.entity_type == "artist" }.map(&:entity_key)
