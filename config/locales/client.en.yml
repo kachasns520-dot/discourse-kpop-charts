@@ -61,11 +61,6 @@ en:
         tbd: "TBD"
         summary_fallback: "Chart summary"
         album_title: "%{title}"
-        rank_value: "#%{rank} (%{value})"
-        summary:
-          audio: "Streaming:"
-          sales: "Sales:"
-          stage: "Music shows:"
         table:
           dimension: "Category"
           result: "Result"

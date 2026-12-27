@@ -61,11 +61,6 @@ zh_CN:
         tbd: "待补"
         summary_fallback: "成绩速览"
         album_title: "《%{title}》"
-        rank_value: "#%{rank}（%{value}）"
-        summary:
-          audio: "音源："
-          sales: "销量："
-          stage: "打歌："
         table:
           dimension: "维度"
           result: "成绩"
