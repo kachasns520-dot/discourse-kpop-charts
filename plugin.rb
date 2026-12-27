@@ -47,7 +47,7 @@ after_initialize do
   require_relative "app/jobs/scheduled/kpop_charts_scheduled_sync"
   require_relative "app/jobs/scheduled/kpop_charts_sync_ichart"
   require_relative "app/jobs/scheduled/kpop_charts_retention"
-  require_relative "app/jobs/kpop_charts_sync_all"
+  require_relative "app/jobs/regular/kpop_charts_sync_all"
   register_topic_custom_field_type("kpop_artist_keys", :json)
   register_topic_custom_field_type("kpop_album_key", :string)
   register_topic_custom_field_type("kpop_match_source", :string)

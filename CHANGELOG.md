@@ -40,4 +40,5 @@
 ### 兼容性
 
 - `required_version` 调整为实际验证版本 `2026.11.0-latest.1`，版本号升至 `1.0.0`。
+- 修正手动同步任务 `KpopChartsSyncAll` 文件位置到 `app/jobs/regular/`，兼容生产环境 Zeitwerk eager load。
 - 补充 RSpec 覆盖（匹配、决策、同步协调、Hanteo 明细、Retention、导入异常、权限、i18n）与前端 QUnit 组件测试。
