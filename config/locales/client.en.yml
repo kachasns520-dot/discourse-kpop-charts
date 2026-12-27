@@ -80,6 +80,8 @@ en:
           collapse_sales: "Hide all sales scopes"
           expand_ichart: "Show iChart platform details"
           collapse_ichart: "Hide iChart platform details"
+          expand_stage: "Show 1st win details"
+          collapse_stage: "Hide 1st win details"
         ichart:
           meta: "On chart %{days} days, peak #%{peak}"
           drawer_title: "iChart platform details"
@@ -87,6 +89,10 @@ en:
         sales_drawer:
           title: "All sales scopes"
           note: "Retail sales, shipments and reporting periods"
+        stage_drawer:
+          title: "Music show 1st win details"
+          note: "1st-win stages and videos"
+          no_video: "No video"
         timeline:
           ichart: "Streaming peaked at %{label} (%{meta}, PAK %{pak}, AK %{ak})."
           sales: "Physical sales %{sales}."

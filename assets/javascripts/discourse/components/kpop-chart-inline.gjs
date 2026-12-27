@@ -129,6 +129,20 @@ export default class KpopChartInline extends Component {
     return this.openPanel === "sales";
   }
 
+  get stageOpen() {
+    return this.openPanel === "stage";
+  }
+
+  get hasStageWinDetail() {
+    return this.showStage && this.stageWinRows.length > 0;
+  }
+
+  get stageDrawerToggleLabel() {
+    return this.stageOpen
+      ? i18n("kpop_charts.inline.toggle.collapse_stage")
+      : i18n("kpop_charts.inline.toggle.expand_stage");
+  }
+
   get ichartLabel() {
     const ichart = this.payload?.ichart;
     if (!ichart) {
@@ -525,6 +539,11 @@ export default class KpopChartInline extends Component {
     }
   }
 
+  @action
+  toggleStage() {
+    this.openPanel = this.stageOpen ? null : "stage";
+  }
+
   async load() {
     const artist = this.data.artist;
     const album = this.data.album;
@@ -734,69 +753,19 @@ export default class KpopChartInline extends Component {
               {{/if}}
             </header>
 
-            <div class="kpop-chart-inline__summary-metrics">
+            <div class="kpop-chart-inline__summary-sections">
               {{#if this.showIchart}}
-                <div class="kpop-chart-inline__summary-metric">
-                  <span class="kpop-chart-inline__metric-label">{{this.payload.ichart.source}}</span>
-                  <div class="kpop-chart-inline__metric-value-line">
-                    <strong class="kpop-chart-inline__metric-value">{{this.ichartRankText}}</strong>
-                    <span class="kpop-chart-inline__metric-note">PAK {{this.ichartPak}} · AK {{this.ichartAk}}</span>
-                  </div>
-                </div>
-              {{/if}}
-              {{#if this.showSales}}
-                <div class="kpop-chart-inline__summary-metric">
-                  <span class="kpop-chart-inline__metric-label">{{this.primarySalesScope.label}}</span>
-                  <div class="kpop-chart-inline__metric-value-line">
-                    <strong class="kpop-chart-inline__metric-value">{{this.primarySalesValue}}</strong>
-                    {{#if this.primarySalesNote}}
-                      <span class="kpop-chart-inline__metric-note">{{this.primarySalesNote}}</span>
-                    {{/if}}
-                  </div>
-                </div>
-              {{/if}}
-              {{#if this.showStage}}
-                <div class="kpop-chart-inline__summary-metric">
-                  <span class="kpop-chart-inline__metric-label">{{i18n "kpop_charts.inline.editorial.stage_label"}}</span>
-                  <div class="kpop-chart-inline__metric-value-line">
-                    <strong class="kpop-chart-inline__metric-value">{{this.stageCountLabel}}</strong>
-                    <span class="kpop-chart-inline__metric-note">{{this.stageWinLabel}}</span>
-                  </div>
-                  {{#if this.stageWinVideos.length}}
-                    <div class="kpop-chart-inline__stage-win-videos">
-                      {{#each this.stageWinVideos as |win|}}
-                        <a
-                          class="kpop-chart-inline__stage-win-video"
-                          href={{win.url}}
-                          rel="noopener noreferrer"
-                          target="_blank"
-                        >{{win.show}} {{win.date}} · {{i18n "kpop_charts.inline.editorial.win_video"}} ↗</a>
-                      {{/each}}
+                <div class="kpop-chart-inline__summary-section kpop-chart-inline__summary-section--ichart">
+                  <div class="kpop-chart-inline__summary-metric">
+                    <span class="kpop-chart-inline__metric-label">{{this.payload.ichart.source}}</span>
+                    <div class="kpop-chart-inline__metric-value-line">
+                      <strong class="kpop-chart-inline__metric-value">{{this.ichartRankText}}</strong>
+                      <span class="kpop-chart-inline__metric-note">PAK {{this.ichartPak}} · AK {{this.ichartAk}}</span>
                     </div>
-                  {{/if}}
-                </div>
-              {{/if}}
-            </div>
-
-            {{#if (or this.showSales this.showIchart)}}
-              <div class="kpop-chart-inline__summary-actions">
-                {{#if this.showSales}}
-                  <button
-                    aria-expanded={{if this.salesOpen "true" "false"}}
-                    class="kpop-chart-inline__drawer-toggle"
-                    type="button"
-                    {{on "click" this.toggleSales}}
-                  >
-                    <span>{{this.salesDrawerToggleLabel}}</span>
-                    <span class="kpop-chart-inline__drawer-icon {{if this.salesOpen 'is-open'}}">
-                      {{dIcon "angle-down"}}
-                    </span>
-                  </button>
-                {{/if}}
-                {{#if this.showIchart}}
+                  </div>
                   <button
                     aria-expanded={{if this.ichartOpen "true" "false"}}
-                    class="kpop-chart-inline__drawer-toggle"
+                    class="kpop-chart-inline__drawer-toggle kpop-chart-inline__section-toggle"
                     type="button"
                     {{on "click" this.toggleIchart}}
                   >
@@ -805,45 +774,121 @@ export default class KpopChartInline extends Component {
                       {{dIcon "angle-down"}}
                     </span>
                   </button>
-                {{/if}}
-              </div>
-            {{/if}}
-
-            {{#if this.salesOpen}}
-              <div class="kpop-chart-inline__drawer">
-                <div class="kpop-chart-inline__drawer-head">
-                  <span class="kpop-chart-inline__drawer-title">{{i18n "kpop_charts.inline.sales_drawer.title"}}</span>
-                  <span class="kpop-chart-inline__drawer-note">{{i18n "kpop_charts.inline.sales_drawer.note"}}</span>
-                </div>
-                <ul class="kpop-chart-inline__sales-list">
-                  {{#each this.salesScopes as |scope|}}
-                    <li class="kpop-chart-inline__sales-row {{unless scope.available 'is-pending'}}">
-                      <div class="kpop-chart-inline__sales-main">
-                        <span class="kpop-chart-inline__sales-label">{{scope.label}}</span>
-                        <span class="kpop-chart-inline__sales-note">{{scope.note}}</span>
+                  {{#if this.ichartOpen}}
+                    <div class="kpop-chart-inline__drawer kpop-chart-inline__section-drawer">
+                      <div class="kpop-chart-inline__drawer-head">
+                        <span class="kpop-chart-inline__drawer-title">{{i18n "kpop_charts.inline.ichart.drawer_title"}}</span>
+                        <span class="kpop-chart-inline__drawer-note">{{i18n "kpop_charts.inline.ichart.drawer_note"}}</span>
                       </div>
-                      <span class="kpop-chart-inline__sales-value">{{scope.value}}</span>
-                    </li>
-                  {{/each}}
-                </ul>
-              </div>
-            {{/if}}
+                      <div class="kpop-chart-inline__panel-box">
+                        <KpopChartInlineDetail
+                          @loading={{this.detailLoading}}
+                          @platforms={{this.platforms}}
+                          @rows={{this.detailRows}}
+                        />
+                      </div>
+                    </div>
+                  {{/if}}
+                </div>
+              {{/if}}
 
-            {{#if this.ichartOpen}}
-              <div class="kpop-chart-inline__drawer">
-                <div class="kpop-chart-inline__drawer-head">
-                  <span class="kpop-chart-inline__drawer-title">{{i18n "kpop_charts.inline.ichart.drawer_title"}}</span>
-                  <span class="kpop-chart-inline__drawer-note">{{i18n "kpop_charts.inline.ichart.drawer_note"}}</span>
+              {{#if this.showSales}}
+                <div class="kpop-chart-inline__summary-section kpop-chart-inline__summary-section--sales">
+                  <div class="kpop-chart-inline__summary-metric">
+                    <span class="kpop-chart-inline__metric-label">{{this.primarySalesScope.label}}</span>
+                    <div class="kpop-chart-inline__metric-value-line">
+                      <strong class="kpop-chart-inline__metric-value">{{this.primarySalesValue}}</strong>
+                      {{#if this.primarySalesNote}}
+                        <span class="kpop-chart-inline__metric-note">{{this.primarySalesNote}}</span>
+                      {{/if}}
+                    </div>
+                  </div>
+                  <button
+                    aria-expanded={{if this.salesOpen "true" "false"}}
+                    class="kpop-chart-inline__drawer-toggle kpop-chart-inline__section-toggle"
+                    type="button"
+                    {{on "click" this.toggleSales}}
+                  >
+                    <span>{{this.salesDrawerToggleLabel}}</span>
+                    <span class="kpop-chart-inline__drawer-icon {{if this.salesOpen 'is-open'}}">
+                      {{dIcon "angle-down"}}
+                    </span>
+                  </button>
+                  {{#if this.salesOpen}}
+                    <div class="kpop-chart-inline__drawer kpop-chart-inline__section-drawer">
+                      <div class="kpop-chart-inline__drawer-head">
+                        <span class="kpop-chart-inline__drawer-title">{{i18n "kpop_charts.inline.sales_drawer.title"}}</span>
+                        <span class="kpop-chart-inline__drawer-note">{{i18n "kpop_charts.inline.sales_drawer.note"}}</span>
+                      </div>
+                      <ul class="kpop-chart-inline__sales-list">
+                        {{#each this.salesScopes as |scope|}}
+                          <li class="kpop-chart-inline__sales-row {{unless scope.available 'is-pending'}}">
+                            <div class="kpop-chart-inline__sales-main">
+                              <span class="kpop-chart-inline__sales-label">{{scope.label}}</span>
+                              <span class="kpop-chart-inline__sales-note">{{scope.note}}</span>
+                            </div>
+                            <span class="kpop-chart-inline__sales-value">{{scope.value}}</span>
+                          </li>
+                        {{/each}}
+                      </ul>
+                    </div>
+                  {{/if}}
                 </div>
-                <div class="kpop-chart-inline__panel-box">
-                  <KpopChartInlineDetail
-                    @loading={{this.detailLoading}}
-                    @platforms={{this.platforms}}
-                    @rows={{this.detailRows}}
-                  />
+              {{/if}}
+
+              {{#if this.showStage}}
+                <div class="kpop-chart-inline__summary-section kpop-chart-inline__summary-section--stage">
+                  <div class="kpop-chart-inline__summary-metric">
+                    <span class="kpop-chart-inline__metric-label">{{i18n "kpop_charts.inline.editorial.stage_label"}}</span>
+                    <div class="kpop-chart-inline__metric-value-line">
+                      <strong class="kpop-chart-inline__metric-value">{{this.stageCountLabel}}</strong>
+                      <span class="kpop-chart-inline__metric-note">{{this.stageWinLabel}}</span>
+                    </div>
+                  </div>
+                  {{#if this.hasStageWinDetail}}
+                    <button
+                      aria-expanded={{if this.stageOpen "true" "false"}}
+                      class="kpop-chart-inline__drawer-toggle kpop-chart-inline__section-toggle"
+                      type="button"
+                      {{on "click" this.toggleStage}}
+                    >
+                      <span>{{this.stageDrawerToggleLabel}}</span>
+                      <span class="kpop-chart-inline__drawer-icon {{if this.stageOpen 'is-open'}}">
+                        {{dIcon "angle-down"}}
+                      </span>
+                    </button>
+                    {{#if this.stageOpen}}
+                      <div class="kpop-chart-inline__drawer kpop-chart-inline__section-drawer">
+                        <div class="kpop-chart-inline__drawer-head">
+                          <span class="kpop-chart-inline__drawer-title">{{i18n "kpop_charts.inline.stage_drawer.title"}}</span>
+                          <span class="kpop-chart-inline__drawer-note">{{i18n "kpop_charts.inline.stage_drawer.note"}}</span>
+                        </div>
+                        <div class="kpop-chart-inline__stage-win-list">
+                          {{#each this.stageWinRows as |win|}}
+                            <div class="kpop-chart-inline__stage-win-row">
+                              <div class="kpop-chart-inline__stage-win-main">
+                                <span class="kpop-chart-inline__stage-win-show">{{win.show}}</span>
+                                <span class="kpop-chart-inline__stage-win-date">{{win.date}}</span>
+                              </div>
+                              {{#if win.url}}
+                                <a
+                                  class="kpop-chart-inline__stage-win-video"
+                                  href={{win.url}}
+                                  rel="noopener noreferrer"
+                                  target="_blank"
+                                >{{i18n "kpop_charts.inline.editorial.win_video"}} ↗</a>
+                              {{else}}
+                                <span class="kpop-chart-inline__stage-win-empty">{{i18n "kpop_charts.inline.stage_drawer.no_video"}}</span>
+                              {{/if}}
+                            </div>
+                          {{/each}}
+                        </div>
+                      </div>
+                    {{/if}}
+                  {{/if}}
                 </div>
-              </div>
-            {{/if}}
+              {{/if}}
+            </div>
           </section>
         {{/if}}
       {{else if this.isPreview}}

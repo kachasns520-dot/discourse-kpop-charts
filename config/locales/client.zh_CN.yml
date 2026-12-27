@@ -80,6 +80,8 @@ zh_CN:
           collapse_sales: "收起全部销量口径"
           expand_ichart: "展开 iChart 平台明细"
           collapse_ichart: "收起 iChart 平台明细"
+          expand_stage: "展开打歌一位详情"
+          collapse_stage: "收起打歌一位详情"
         ichart:
           meta: "在榜 %{days} 天，峰值 #%{peak}"
           drawer_title: "iChart 平台明细"
@@ -87,6 +89,10 @@ zh_CN:
         sales_drawer:
           title: "全部销量口径"
           note: "区分零售销量 / 出货量 / 各统计周期"
+        stage_drawer:
+          title: "打歌舞台一位详情"
+          note: "一位舞台与视频"
+          no_video: "暂无视频"
         timeline:
           ichart: "具体来看，音源端最高冲上 %{label}（%{meta}，PAK %{pak}，AK %{ak}）。"
           sales: "实体销量 %{sales}。"

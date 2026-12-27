@@ -160,17 +160,33 @@
   font-size: var(--font-down-1);
 }
 
-.kpop-chart-inline__summary-metrics {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 0.75em 1.75em;
+.kpop-chart-inline__summary-sections {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 1.75em;
+  row-gap: 0.55em;
+  align-items: start;
   width: 100%;
 }
 
+.kpop-chart-inline__summary-section {
+  display: contents;
+}
+
 .kpop-chart-inline__summary-metric {
-  flex: 0 1 auto;
+  grid-row: 1;
   min-width: 0;
+}
+
+.kpop-chart-inline__summary-section > .kpop-chart-inline__drawer-toggle {
+  grid-row: 2;
+  align-self: start;
+  justify-self: start;
+}
+
+.kpop-chart-inline__summary-section > .kpop-chart-inline__drawer {
+  grid-row: 3;
+  grid-column: 1 / -1;
 }
 
 .kpop-chart-inline__metric-label {
@@ -204,23 +220,63 @@
   overflow-wrap: anywhere;
 }
 
-.kpop-chart-inline__stage-win-videos {
+.kpop-chart-inline__stage-win-list {
+  margin: 0.45em 0 0;
+  border: 1px solid var(--primary-low);
+  border-radius: 6px;
+  background: var(--secondary);
+}
+
+.kpop-chart-inline__stage-win-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75em;
+  padding: 0.55em 0.75em;
+  border-top: 1px solid var(--primary-low);
+}
+
+.kpop-chart-inline__stage-win-row:first-child {
+  border-top: 0;
+}
+
+.kpop-chart-inline__stage-win-main {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.2em 0.6em;
-  margin-top: 0.3em;
+  align-items: baseline;
+  gap: 0.3em 0.5em;
+  min-width: 0;
+}
+
+.kpop-chart-inline__stage-win-show {
+  font-size: var(--font-down-1);
+  font-weight: 500;
+}
+
+.kpop-chart-inline__stage-win-date {
+  color: var(--primary-medium);
+  font-size: var(--font-down-2);
+  font-variant-numeric: tabular-nums;
 }
 
 .kpop-chart-inline__stage-win-video {
+  flex-shrink: 0;
   color: var(--tertiary);
   font-size: var(--font-down-1);
   line-height: 1.35;
   text-decoration: underline;
   text-underline-offset: 0.15em;
+  white-space: nowrap;
 }
 
 .kpop-chart-inline__stage-win-video:hover {
   text-decoration-thickness: 2px;
+}
+
+.kpop-chart-inline__stage-win-empty {
+  flex-shrink: 0;
+  color: var(--primary-medium);
+  font-size: var(--font-down-2);
 }
 
 .kpop-chart-inline__stage-strip {
@@ -698,30 +754,31 @@
     gap: 0.3em;
   }
 
-  .kpop-chart-inline__summary-metrics {
-    flex-direction: column;
-    gap: 0.65em;
+  .kpop-chart-inline__summary-sections {
+    display: block;
   }
 
-  .kpop-chart-inline__summary-metric {
-    width: 100%;
+  .kpop-chart-inline__summary-section {
+    display: block;
+    margin-bottom: 0.65em;
     padding-bottom: 0.65em;
     border-bottom: 1px dashed var(--primary-low);
   }
 
-  .kpop-chart-inline__summary-metric:last-child {
+  .kpop-chart-inline__summary-section:last-child {
+    margin-bottom: 0;
     padding-bottom: 0;
     border-bottom: 0;
   }
 
-  .kpop-chart-inline__summary-actions {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .kpop-chart-inline__summary-actions .kpop-chart-inline__drawer-toggle {
+  .kpop-chart-inline__summary-section > .kpop-chart-inline__drawer-toggle {
     width: 100%;
     justify-content: space-between;
+    margin-top: 0.45em;
+  }
+
+  .kpop-chart-inline__summary-section > .kpop-chart-inline__drawer {
+    margin-top: 0.55em;
   }
 
   .kpop-chart-inline__sales-row {
