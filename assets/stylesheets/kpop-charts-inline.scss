@@ -169,12 +169,12 @@
   white-space: nowrap;
 }
 
-.kpop-chart-inline__summary-link {
+.kpop-chart-inline__summary .kpop-chart-inline__summary-link {
   color: inherit;
   text-decoration: none;
 }
 
-.kpop-chart-inline__summary-link:hover {
+.kpop-chart-inline__summary .kpop-chart-inline__summary-link:hover {
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
