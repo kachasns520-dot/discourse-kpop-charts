@@ -406,6 +406,12 @@
   font-size: var(--font-down-1);
 }
 
+.kpop-chart-inline__fallback-note {
+  margin: 0 0 0.4em;
+  color: var(--primary-medium);
+  font-size: var(--font-down-1);
+}
+
 .kpop-chart-insert__body {
   display: flex;
   flex-direction: column;

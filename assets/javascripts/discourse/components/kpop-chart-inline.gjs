@@ -95,6 +95,10 @@ export default class KpopChartInline extends Component {
     return Boolean(this.payload?.album) && !this.hasData;
   }
 
+  get showArtistFallback() {
+    return this.payload?.context?.fallback === "artist";
+  }
+
   get ichartOpen() {
     return this.openPanel === "ichart";
   }
@@ -555,6 +559,11 @@ export default class KpopChartInline extends Component {
           <p class="kpop-chart-inline__notice">{{i18n "kpop_charts.inline.loading"}}</p>
         {{/if}}
       {{else if this.hasData}}
+        {{#if this.showArtistFallback}}
+          <p class="kpop-chart-inline__fallback-note">
+            {{i18n "kpop_charts.inline.artist_fallback"}}
+          </p>
+        {{/if}}
         {{#if this.isTable}}
           <table class="kpop-chart-inline__table">
             <thead>

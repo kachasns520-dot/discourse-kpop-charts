@@ -27,11 +27,17 @@ module DiscourseKpopCharts
       rows = dataset["rows"] || []
       artists = KpopArtist.where(key: @artist_keys).index_by(&:key)
 
+      @fallback_to_artist = false
       track_rows = rows.select do |row|
         row["source_kind"] == "track" && @artist_keys.include?(row["artist_key"])
       end
       if @album_key.present?
-        track_rows = track_rows.select { |row| row["album_key"] == @album_key }
+        album_track_rows = track_rows.select { |row| row["album_key"] == @album_key }
+        if album_track_rows.any?
+          track_rows = album_track_rows
+        elsif track_rows.any?
+          @fallback_to_artist = true
+        end
       end
 
       album_rows =
@@ -55,6 +61,7 @@ module DiscourseKpopCharts
           "kind" => @album.present? ? "album" : (@artist_keys.any? ? "artist" : "none"),
           "album_key" => @album_key,
           "artist_keys" => @artist_keys,
+          "fallback" => @fallback_to_artist ? "artist" : nil,
         },
         "album" => @album && {
           "key" => @album.key,
@@ -127,8 +134,19 @@ module DiscourseKpopCharts
 
     def build_stage
       scope = KpopStageRecord.for_artist(@artist_keys)
-      scope = scope.where(album_key: @album_key) if @album_key.present?
-      records = scope.order(performed_on: :desc, id: :desc).to_a
+      records =
+        if @album_key.present?
+          album_records = scope.where(album_key: @album_key).order(performed_on: :desc, id: :desc).to_a
+          if album_records.any?
+            album_records
+          else
+            artist_records = scope.order(performed_on: :desc, id: :desc).to_a
+            @fallback_to_artist = true if artist_records.any?
+            artist_records
+          end
+        else
+          scope.order(performed_on: :desc, id: :desc).to_a
+        end
       return nil if records.empty?
 
       {

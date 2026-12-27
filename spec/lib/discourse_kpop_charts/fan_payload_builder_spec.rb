@@ -84,7 +84,7 @@ RSpec.describe DiscourseKpopCharts::FanPayloadBuilder do
     expect(payload["platforms"]).to eq([])
   end
 
-  it "does not leak another album's chart rows into an album without snapshots" do
+  it "marks artist-level fallback when an album has no own snapshots" do
     empty_album = KpopAlbum.create!(
       key: "illit--pop--2026",
       artist_key: "illit",
@@ -96,12 +96,22 @@ RSpec.describe DiscourseKpopCharts::FanPayloadBuilder do
 
     payload = described_class.new(album_key: empty_album.key).build
 
-    expect(payload["empty"]).to eq(true)
+    expect(payload["empty"]).to eq(false)
     expect(payload.dig("album", "title")).to eq("Pop (Holiday Ver.)")
-    expect(payload["ichart"]).to be_nil
+    expect(payload.dig("context", "fallback")).to eq("artist")
+    expect(payload.dig("ichart", "rank")).to eq(3)
     expect(payload["sales"]).to be_nil
+    expect(payload.dig("stage", "count")).to eq(3)
+    expect(payload["platforms"]).to be_present
+  end
+
+  it "does not fall back when an album has no album rows or artist rows" do
+    payload = described_class.new(artist_keys: ["nobody"], album_key: "nobody--empty--2026").build
+
+    expect(payload["empty"]).to eq(true)
+    expect(payload["ichart"]).to be_nil
     expect(payload["stage"]).to be_nil
-    expect(payload["platforms"]).to eq([])
+    expect(payload["sales"]).to be_nil
   end
 
   it "returns an empty payload without artist or album" do
