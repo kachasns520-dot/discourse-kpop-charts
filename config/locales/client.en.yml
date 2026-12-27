@@ -61,6 +61,10 @@ en:
         tbd: "TBD"
         summary_fallback: "Chart summary"
         album_title: "%{title}"
+        editorial:
+          status: "Data snapshot · %{sections}"
+          artist_status: "Recent artist data · %{sections}"
+          stage_label: "Music shows"
         table:
           dimension: "Category"
           result: "Result"
@@ -71,10 +75,10 @@ en:
         toggle:
           expand_detail: "Detailed ranking"
           collapse_detail: "Hide details"
-          expand_sales: "Sales scopes"
-          collapse_sales: "Hide sales scopes"
-          expand_ichart: "iChart platforms"
-          collapse_ichart: "Hide iChart platforms"
+          expand_sales: "Show all sales scopes"
+          collapse_sales: "Hide all sales scopes"
+          expand_ichart: "Show iChart platform details"
+          collapse_ichart: "Hide iChart platform details"
         ichart:
           meta: "On chart %{days} days, peak #%{peak}"
           drawer_title: "iChart platform details"
