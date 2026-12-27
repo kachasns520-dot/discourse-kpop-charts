@@ -204,6 +204,25 @@
   overflow-wrap: anywhere;
 }
 
+.kpop-chart-inline__stage-win-videos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2em 0.6em;
+  margin-top: 0.3em;
+}
+
+.kpop-chart-inline__stage-win-video {
+  color: var(--tertiary);
+  font-size: var(--font-down-1);
+  line-height: 1.35;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.kpop-chart-inline__stage-win-video:hover {
+  text-decoration-thickness: 2px;
+}
+
 .kpop-chart-inline__stage-strip {
   display: flex;
   flex-wrap: wrap;

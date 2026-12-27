@@ -65,6 +65,7 @@ zh_CN:
           status: "数据快照 · 含 %{sections}"
           artist_status: "艺人近期数据 · 含 %{sections}"
           stage_label: "打歌舞台"
+          win_video: "一位视频"
         table:
           dimension: "维度"
           result: "成绩"

@@ -377,6 +377,10 @@ export default class KpopChartInline extends Component {
       .sort((a, b) => String(b.date).localeCompare(String(a.date)));
   }
 
+  get stageWinVideos() {
+    return this.stageWinRows.filter((show) => show.url);
+  }
+
   get platforms() {
     return this.payload?.platforms || [];
   }
@@ -756,6 +760,18 @@ export default class KpopChartInline extends Component {
                     <strong class="kpop-chart-inline__metric-value">{{this.stageCountLabel}}</strong>
                     <span class="kpop-chart-inline__metric-note">{{this.stageWinLabel}}</span>
                   </div>
+                  {{#if this.stageWinVideos.length}}
+                    <div class="kpop-chart-inline__stage-win-videos">
+                      {{#each this.stageWinVideos as |win|}}
+                        <a
+                          class="kpop-chart-inline__stage-win-video"
+                          href={{win.url}}
+                          rel="noopener noreferrer"
+                          target="_blank"
+                        >{{win.show}} {{win.date}} · {{i18n "kpop_charts.inline.editorial.win_video"}} ↗</a>
+                      {{/each}}
+                    </div>
+                  {{/if}}
                 </div>
               {{/if}}
             </div>

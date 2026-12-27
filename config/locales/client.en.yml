@@ -65,6 +65,7 @@ en:
           status: "Data snapshot · %{sections}"
           artist_status: "Recent artist data · %{sections}"
           stage_label: "Music shows"
+          win_video: "1st win video"
         table:
           dimension: "Category"
           result: "Result"
