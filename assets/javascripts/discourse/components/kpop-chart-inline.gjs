@@ -527,21 +527,40 @@ export default class KpopChartInline extends Component {
   }
 
   @action
-  async toggleSales() {
-    this.openPanel = this.salesOpen ? null : "sales";
+  toggleSales(event) {
+    this.togglePanel("sales", event);
   }
 
   @action
-  async toggleIchart() {
-    this.openPanel = this.ichartOpen ? null : "ichart";
+  async toggleIchart(event) {
+    this.togglePanel("ichart", event);
     if (this.ichartOpen) {
       await this.prefetchDetail();
     }
   }
 
   @action
-  toggleStage() {
-    this.openPanel = this.stageOpen ? null : "stage";
+  toggleStage(event) {
+    this.togglePanel("stage", event);
+  }
+
+  togglePanel(panel, event) {
+    const button = event?.currentTarget;
+    const beforeTop = button?.getBoundingClientRect().top;
+    this.openPanel = this.openPanel === panel ? null : panel;
+    if (!button || beforeTop == null) {
+      return;
+    }
+    const adjust = () => {
+      if (!button.isConnected) {
+        return;
+      }
+      const delta = button.getBoundingClientRect().top - beforeTop;
+      if (Math.abs(delta) > 1) {
+        window.scrollBy(0, delta);
+      }
+    };
+    requestAnimationFrame(() => requestAnimationFrame(adjust));
   }
 
   async load() {
