@@ -31,8 +31,7 @@ module DiscourseKpopCharts
         row["source_kind"] == "track" && @artist_keys.include?(row["artist_key"])
       end
       if @album_key.present?
-        album_track_rows = track_rows.select { |row| row["album_key"] == @album_key }
-        track_rows = album_track_rows if album_track_rows.any?
+        track_rows = track_rows.select { |row| row["album_key"] == @album_key }
       end
 
       album_rows =
@@ -130,9 +129,6 @@ module DiscourseKpopCharts
       scope = KpopStageRecord.for_artist(@artist_keys)
       scope = scope.where(album_key: @album_key) if @album_key.present?
       records = scope.order(performed_on: :desc, id: :desc).to_a
-      if records.empty? && @album_key.present?
-        records = KpopStageRecord.for_artist(@artist_keys).order(performed_on: :desc).to_a
-      end
       return nil if records.empty?
 
       {

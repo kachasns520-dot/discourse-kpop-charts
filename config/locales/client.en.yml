@@ -93,6 +93,7 @@ en:
           sales_stage: "Physical sales %{sales}; music shows %{stage} (%{shows})."
           stage: "Music shows %{stage} (%{shows})."
         preview_empty: "No chart data yet; it will update after publishing."
+        empty_album: "No chart data for this album yet."
       modal:
         title: "Insert chart block"
         detecting: "Detecting this topic…"

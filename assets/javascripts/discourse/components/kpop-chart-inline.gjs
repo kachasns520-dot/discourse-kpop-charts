@@ -91,6 +91,10 @@ export default class KpopChartInline extends Component {
     return Boolean(this.payload && !this.payload.empty);
   }
 
+  get isEmptyAlbum() {
+    return Boolean(this.payload?.album) && !this.hasData;
+  }
+
   get ichartOpen() {
     return this.openPanel === "ichart";
   }
@@ -799,6 +803,10 @@ export default class KpopChartInline extends Component {
       {{else if this.isPreview}}
         <p class="kpop-chart-inline__notice">
           {{this.previewEmptyText}}
+        </p>
+      {{else if this.isEmptyAlbum}}
+        <p class="kpop-chart-inline__notice">
+          {{i18n "kpop_charts.inline.empty_album"}}
         </p>
       {{/if}}
     </div>

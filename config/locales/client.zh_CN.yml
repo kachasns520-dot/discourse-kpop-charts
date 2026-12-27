@@ -93,6 +93,7 @@ zh_CN:
           sales_stage: "实体销量 %{sales}；打歌端累计 %{stage}（%{shows}）。"
           stage: "打歌端累计 %{stage}（%{shows}）。"
         preview_empty: "这里暂时没有榜单数据，发布后会自动更新。"
+        empty_album: "这张专辑暂时没有榜单数据。"
       modal:
         title: "插入成绩块"
         detecting: "正在识别当前帖…"

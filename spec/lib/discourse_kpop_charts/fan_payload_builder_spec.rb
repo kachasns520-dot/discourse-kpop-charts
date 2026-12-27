@@ -84,6 +84,26 @@ RSpec.describe DiscourseKpopCharts::FanPayloadBuilder do
     expect(payload["platforms"]).to eq([])
   end
 
+  it "does not leak another album's chart rows into an album without snapshots" do
+    empty_album = KpopAlbum.create!(
+      key: "illit--pop--2026",
+      artist_key: "illit",
+      title: "Pop (Holiday Ver.)",
+      normalized_title: "pop holiday ver",
+      release_date: Date.new(2026, 12, 18),
+      album_type: "single",
+    )
+
+    payload = described_class.new(album_key: empty_album.key).build
+
+    expect(payload["empty"]).to eq(true)
+    expect(payload.dig("album", "title")).to eq("Pop (Holiday Ver.)")
+    expect(payload["ichart"]).to be_nil
+    expect(payload["sales"]).to be_nil
+    expect(payload["stage"]).to be_nil
+    expect(payload["platforms"]).to eq([])
+  end
+
   it "returns an empty payload without artist or album" do
     payload = described_class.new.build
 
