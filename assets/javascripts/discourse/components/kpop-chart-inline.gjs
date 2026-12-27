@@ -476,7 +476,9 @@ export default class KpopChartInline extends Component {
     const count = this.salesVolumeLabel(row);
     const rank = Number(row.rank);
     if (
-      ["realtime", "daily", "weekly", "monthly"].includes(scopeKey) &&
+      ["realtime", "daily", "weekly", "monthly", "circle"].includes(
+        scopeKey
+      ) &&
       rank > 0
     ) {
       return `#${rank} · ${count}`;
