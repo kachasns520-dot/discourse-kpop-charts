@@ -169,14 +169,14 @@ RSpec.describe DiscourseKpopCharts::Importer do
     expect(existing.reload.latest).to eq(true)
   end
 
-  it "rejects duplicate ranks without writing snapshots" do
-    duplicate_payload = payload.deep_dup
-    duplicate_payload["sources"][0]["rows"].each { |row| row["rank"] = 7 }
+  it "stores tied ranks as separate snapshots" do
+    tied_payload = payload.deep_dup
+    tied_payload["sources"][0]["rows"].each { |row| row["rank"] = 7 }
 
-    expect do
-      summary = described_class.new.import(duplicate_payload)
-      expect(summary[:errors]).to be_present
-    end.not_to change { KpopChartSnapshot.count }
+    summary = described_class.new.import(tied_payload)
+
+    expect(summary[:errors]).to be_empty
+    expect(KpopChartSnapshot.where(rank: 7).count).to eq(2)
   end
 
   it "drops unsafe source URLs" do

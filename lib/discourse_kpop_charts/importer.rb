@@ -48,14 +48,6 @@ module DiscourseKpopCharts
         return
       end
 
-      ranks = raw_rows.map { |row| row["rank"].to_i }
-      if ranks.uniq.size != ranks.size
-        message = "source returned duplicate ranks"
-        source.update_columns(last_error: message)
-        summary[:errors] << { source: key, error: message }
-        return
-      end
-
       matcher = AliasMatcher.new
       album_matcher = AlbumMatcher.new
 
@@ -103,7 +95,11 @@ module DiscourseKpopCharts
           peak = [peaks[song_key], rank].compact.min
 
           snapshot =
-            source.snapshots.find_or_initialize_by(captured_at: captured_at, rank: rank)
+            source.snapshots.find_or_initialize_by(
+              captured_at: captured_at,
+              rank: rank,
+              song_key: song_key,
+            )
           snapshot.assign_attributes(
             title: title,
             artist_raw: Normalizer.display_artist(artist_raw),

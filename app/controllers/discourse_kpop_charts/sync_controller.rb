@@ -11,7 +11,8 @@ module DiscourseKpopCharts
 
     def create
       job = Jobs.enqueue(:kpop_charts_sync_all)
-      render json: { queued: true, job_id: job&.id }, status: :accepted
+      job_id = job.respond_to?(:id) ? job.id : job
+      render json: { queued: true, job_id: job_id }, status: :accepted
     end
 
     private
