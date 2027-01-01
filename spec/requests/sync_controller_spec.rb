@@ -9,7 +9,7 @@ RSpec.describe "Kpop chart sync", type: :request do
   it "queues the chart sync job for an admin" do
     sign_in(Fabricate(:admin))
 
-    allow(Jobs).to receive(:enqueue).with(:kpop_charts_sync_all).and_return(nil)
+    allow(Jobs).to receive(:enqueue).with(:kpop_charts_sync_all).and_return("job-123")
 
     post "/kpop-charts/sync"
 
@@ -17,6 +17,7 @@ RSpec.describe "Kpop chart sync", type: :request do
     expect(response.status).to eq(202)
     body = JSON.parse(response.body)
     expect(body["queued"]).to eq(true)
+    expect(body["job_id"]).to eq("job-123")
   end
 
   it "rejects a non-admin user" do
